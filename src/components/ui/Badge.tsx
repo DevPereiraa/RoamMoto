@@ -8,7 +8,7 @@ const tones: Record<Tone, string> = {
   neutral: 'bg-raised text-ink', amber: 'bg-amber text-amber-ink', danger: 'bg-danger-soft text-danger', ok: 'bg-ok-soft text-ok', plate: 'bg-plate-pill text-white',
 }
 export function Pill({ tone = 'neutral', dot, className, children }: { tone?: Tone; dot?: string; className?: string; children: ReactNode }) {
-  return <span className={clsx('tnum inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[14px] font-semibold whitespace-nowrap', tones[tone], className)}>{dot && <i className="size-1.5 rounded-full" style={{ background: dot }} />}{children}</span>
+  return <span className={clsx('tnum inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-[14px] font-semibold whitespace-nowrap', tones[tone], className)}>{dot && <i className="size-1.5 rounded-full" style={{ background: dot }} />}{children}</span>
 }
 
 const stationDot: Record<StationStatus, string> = { available: '#2f9e63', limited: 'var(--amber)', full: 'var(--danger)', empty: 'var(--muted)' }

@@ -22,11 +22,11 @@ export function HazardForm({ at }: { at: RoadPos }) {
     <Modal title={t('hazard.report')} onClose={close} footer={<><Button onClick={() => ui.setReport({ stage: 'pick' })}>{t('hazard.movePoint')}</Button><Button tone="amber" onClick={submit}>{t('hazard.publish')}</Button></>}>
       <p className="mb-4 text-muted">{roadName(at.edge, t)}</p>
       <fieldset><legend className="mb-2 text-[14px] text-muted">{t('hazard.kind')}</legend>
-        <div className="grid grid-cols-3 gap-2">{KINDS.map((k) => <button key={k} type="button" aria-pressed={k === kind} onClick={() => setKind(k)} className={clsx('flex flex-col items-center gap-1.5 rounded-[22px] px-1 py-3 text-center text-[14px] leading-tight transition', k === kind ? 'bg-ink text-panel' : 'bg-surface hover:bg-raised')}><HazardSign kind={k} size={36} />{t(`hazard.${k}`)}</button>)}</div>
+        <div className="grid grid-cols-3 gap-2">{KINDS.map((k) => <button key={k} type="button" aria-pressed={k === kind} onClick={() => setKind(k)} className={clsx('flex flex-col items-center gap-1.5 rounded-2xl px-1 py-3 text-center text-[14px] leading-tight transition', k === kind ? 'bg-ink text-panel' : 'bg-surface hover:bg-raised')}><HazardSign kind={k} size={36} />{t(`hazard.${k}`)}</button>)}</div>
       </fieldset>
       <p className="mt-5 mb-2 text-[14px] text-muted">{t('filter.severity')}</p>
       <Segmented label={t('filter.severity')} value={severity} onChange={setSeverity} options={SEVERITIES.map((s) => ({ value: s, label: t(`severity.${s}`) }))} />
-      <label className="mt-5 block"><span className="mb-2 block text-[14px] text-muted">{t('hazard.note')}</span><textarea value={note} maxLength={180} rows={3} onChange={(e) => setNote(e.target.value)} placeholder={t('hazard.notePlaceholder')} className="w-full resize-none rounded-[22px] bg-surface px-4 py-3 text-[16px] text-ink placeholder:text-muted" /></label>
+      <label className="mt-5 block"><span className="mb-2 block text-[14px] text-muted">{t('hazard.note')}</span><textarea value={note} maxLength={180} rows={3} onChange={(e) => setNote(e.target.value)} placeholder={t('hazard.notePlaceholder')} className="w-full resize-none rounded-2xl bg-surface px-4 py-3 text-[16px] text-ink placeholder:text-muted" /></label>
     </Modal>
   )
 }

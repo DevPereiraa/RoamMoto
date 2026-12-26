@@ -103,14 +103,15 @@ function useNavigationStore() {
 
   const detour = useCallback((hazard: Hazard) => {
     const { journey: j, dest: d, active: list } = live.current
-    if (!j || !d) return
+    if (!j || !d) return false
     const avoid = [...list.filter((h) => j.avoid.includes(h.id) && h.id !== hazard.id), hazard]
     const { blocked } = findRoute(live.current.position, d.nodeId, avoid)
-    if (blocked) return toast('toast.noDetour', undefined, 'warn')
+    if (blocked) { toast('toast.noDetour', undefined, 'warn'); return false }
     const before = legsLength(j.legs) - live.current.s
     const { legs } = findRoute(live.current.position, d.nodeId, avoid)
     planTo(d, avoid, false)
     toast('toast.detour', { distance: Math.max(0, Math.round(toMeters(legsLength(legs) - before) / 10) * 10) })
+    return true
   }, [planTo, toast])
 
   const stop = useCallback(() => {

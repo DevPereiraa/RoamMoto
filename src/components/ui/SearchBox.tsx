@@ -27,19 +27,19 @@ export function SearchBox({ className }: { className?: string }) {
 
   return (
     <div ref={ref} className={clsx('relative min-w-0', className)}>
-      <label className="flex h-11 items-center gap-3 rounded-full bg-surface pr-2 pl-4 text-ink focus-within:outline-2 focus-within:outline-amber">
+      <label className="flex h-11 items-center gap-3 rounded-xl bg-surface pr-2 pl-4 text-ink focus-within:outline-2 focus-within:outline-amber">
         <Search size={19} strokeWidth={1.8} className="shrink-0" />
         <input role="combobox" aria-expanded={open && !!q} aria-controls={id} aria-activedescendant={results[cursor] ? `${id}-${cursor}` : undefined} value={q} placeholder={t('search.placeholder')} aria-label={t('search.placeholder')}
           onFocus={() => setOpen(true)} onChange={(e) => { setQ(e.target.value); setCursor(0); setOpen(true) }}
           onKeyDown={(e) => { if (e.key === 'ArrowDown') { e.preventDefault(); setCursor((c) => Math.min(results.length - 1, c + 1)) } else if (e.key === 'ArrowUp') { e.preventDefault(); setCursor((c) => Math.max(0, c - 1)) } else if (e.key === 'Enter') pick(cursor) }}
           className="w-full min-w-0 bg-transparent text-ellipsis text-[15px] outline-none placeholder:text-muted max-lg:text-[16px]" />
-        {q && <button type="button" aria-label={t('action.clear')} onClick={() => setQ('')} className="grid size-8 shrink-0 place-items-center rounded-full hover:bg-raised"><X size={16} /></button>}
+        {q && <button type="button" aria-label={t('action.clear')} onClick={() => setQ('')} className="grid size-8 shrink-0 place-items-center rounded-xl hover:bg-raised"><X size={16} /></button>}
       </label>
       {open && q.trim() && (
-        <ul id={id} role="listbox" className="thin-scroll absolute top-[calc(100%+8px)] right-0 left-0 z-50 max-h-[380px] min-w-[290px] animate-rise overflow-y-auto rounded-[26px] bg-surface p-2 text-ink shadow-[0_18px_50px_-12px_#00000080,inset_0_0_0_1px_var(--line)]">
+        <ul id={id} role="listbox" className="thin-scroll absolute top-[calc(100%+8px)] right-0 left-0 z-50 max-h-[380px] min-w-[290px] animate-rise overflow-y-auto rounded-2xl bg-surface p-2 text-ink shadow-[0_18px_50px_-12px_#00000080,inset_0_0_0_1px_var(--line)]">
           {results.length === 0 && <li className="px-4 py-5 text-center text-muted">{t('search.empty', { query: q.trim() })}</li>}
           {results.map((r, i) => (
-            <li key={r.id} id={`${id}-${i}`} role="option" aria-selected={i === cursor} onPointerEnter={() => setCursor(i)} onClick={() => pick(i)} className={clsx('flex cursor-pointer items-center gap-3 rounded-[18px] px-3 py-2.5', i === cursor && 'bg-raised')}>
+            <li key={r.id} id={`${id}-${i}`} role="option" aria-selected={i === cursor} onPointerEnter={() => setCursor(i)} onClick={() => pick(i)} className={clsx('flex cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5', i === cursor && 'bg-raised')}>
               <r.Icon size={19} strokeWidth={1.7} className="shrink-0" /><span className="min-w-0"><span className="block truncate text-[15px]">{r.title}</span><span className="block truncate text-[13.500px] text-muted">{r.sub}</span></span>
             </li>
           ))}

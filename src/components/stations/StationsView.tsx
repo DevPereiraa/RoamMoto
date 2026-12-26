@@ -42,11 +42,11 @@ export function StationsView() {
         <Chip active={data.filters.favoritesOnly} onClick={() => data.patchFilters({ favoritesOnly: !data.filters.favoritesOnly })}><Star size={16} />{t('filter.favorites')}</Chip><CategoryChips />
       </>}>
       {picked.length > 0 && (
-        <section aria-label={t('station.compare')} className="mb-5 animate-rise rounded-[30px] bg-plate p-5 text-white">
+        <section aria-label={t('station.compare')} className="mb-5 animate-rise rounded-2xl bg-plate p-5 text-white">
           <div className="mb-3 flex items-center justify-between"><h2 className="text-[18px]">{t('station.compare')}</h2><button type="button" onClick={() => setCompare([])} className="h-9 rounded-full bg-plate-pill px-4 text-[14px] hover:brightness-125">{t('action.clear')}</button></div>
           <div className="overflow-x-auto"><table className="tnum w-full min-w-[440px] text-left text-[15px]">
             <thead><tr><th className="w-32" />{picked.map((s) => <th key={s.id} className="py-1 pr-3 font-semibold"><span className="flex items-center gap-1.5">{s.name}<button type="button" aria-label={t('station.uncompare', { station: s.name })} onClick={() => setCompare(compare.filter((c) => c !== s.id))} className="grid size-7 place-items-center rounded-full hover:bg-plate-pill"><X size={14} /></button></span></th>)}</tr></thead>
-            <tbody>{metrics.map((m) => { const vals = picked.map(m.get), top = best(vals, m.low); return <tr key={m.label} className="border-t border-white/15"><th className="py-2 font-medium text-plate-muted">{m.label}</th>{vals.map((v, i) => <td key={i} className={clsx('py-2', picked.length > 1 && v === top && 'font-bold text-[#ffb84a]')}>{m.show(v)}</td>)}</tr> })}</tbody>
+            <tbody>{metrics.map((m) => { const vals = picked.map(m.get), top = best(vals, m.low); return <tr key={m.label} className="border-t border-white/15"><th className="py-2 font-medium text-plate-muted">{m.label}</th>{vals.map((v, i) => <td key={i} className={clsx('py-2', picked.length > 1 && v === top && 'font-bold text-[#ffcd1c]')}>{m.show(v)}</td>)}</tr> })}</tbody>
           </table></div>
           {picked.length === 1 && <p className="mt-2 text-[14px] text-plate-muted">{t('station.compareHint')}</p>}
         </section>
@@ -56,7 +56,7 @@ export function StationsView() {
           {list.map((s) => {
             const d = far.get(s.id)!, fav = data.favorites.includes(s.id), on = compare.includes(s.id)
             return (
-              <li key={s.id} className="flex animate-fade flex-wrap items-center gap-x-5 gap-y-3 rounded-[28px] bg-surface py-4 pr-4 pl-6">
+              <li key={s.id} className="flex animate-fade flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl bg-surface py-4 pr-4 pl-6">
                 <button type="button" onClick={() => open(s)} className="min-w-[190px] flex-[2] text-left"><span className="block text-[18px] leading-tight"><span className="tnum text-muted">#{String(s.code).padStart(2, '0')}</span> {s.name}</span><span className="mt-1 block text-[14px] text-muted">{i18n.text(s.landmark)}</span><span className="mt-2 flex gap-2 text-muted">{s.amenities.map((a) => { const Icon = amenityIcons[a]; return <span key={a} role="img" title={t(`amenity.${a}`)} aria-label={t(`amenity.${a}`)}><Icon size={16} strokeWidth={1.8} /></span> })}</span></button>
                 <div className="w-36 flex-1"><StationPill status={s.status} />
                   <div className="mt-2.5 flex h-1.5 gap-0.5" role="img" aria-label={`${t('station.motosCount', { count: s.available })}, ${t('station.spotsCount', { count: s.spots })}`}>{Array.from({ length: s.capacity }, (_, i) => <i key={i} className={clsx('flex-1 rounded-full', i < s.available ? 'bg-amber' : i < s.docked ? 'bg-muted' : 'bg-track')} />)}</div>

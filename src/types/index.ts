@@ -27,7 +27,6 @@ export interface Moto {
   odometerKm: number
   serviceInKm: number
   note: Localized
-  paint: string
 }
 
 export type Amenity = 'charger' | 'helmets' | 'workshop' | 'cafe' | 'covered'

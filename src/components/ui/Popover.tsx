@@ -11,7 +11,7 @@ export function Popover({ trigger, children, className, align = 'right', onOpen 
   return (
     <div ref={ref} className="relative">
       {trigger({ open, toggle: () => { if (!open) onOpen?.(); setOpen(!open) } })}
-      {open && <div className={clsx('absolute top-[calc(100%+10px)] z-40 animate-rise rounded-[28px] bg-surface p-4 text-ink shadow-[0_18px_50px_-12px_#00000073,inset_0_0_0_1px_var(--line)]', align === 'right' ? 'right-0' : 'left-0', className)}>{children(close)}</div>}
+      {open && <div className={clsx('absolute top-[calc(100%+10px)] z-40 animate-rise rounded-2xl bg-surface p-4 text-ink shadow-[0_18px_50px_-12px_#00000073,inset_0_0_0_1px_var(--line)]', align === 'right' ? 'right-0' : 'left-0', className)}>{children(close)}</div>}
     </div>
   )
 }

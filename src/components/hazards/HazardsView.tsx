@@ -33,7 +33,7 @@ export function HazardsView() {
       {loading ? <SkeletonList rows={5} height={120} /> : list.length === 0 ? <EmptyState title={t(scope === 'mine' ? 'hazard.emptyMine' : 'hazard.emptyTitle')} hint={t(scope === 'mine' ? 'hazard.emptyMineHint' : 'empty.hint')} action={<Button tone="ink" onClick={() => { if (scope === 'mine') report(); else { data.resetFilters(); setScope('active'); setZone('all') } }}>{t(scope === 'mine' ? 'hazard.report' : 'filter.clear')}</Button>} /> : (
         <ul className="grid gap-2">
           {list.map((h) => (
-            <li key={h.id} className={clsx('flex animate-fade flex-wrap items-center gap-x-5 gap-y-3 rounded-[28px] bg-surface py-4 pr-4 pl-5', h.status === 'resolved' && 'opacity-75')}>
+            <li key={h.id} className={clsx('flex animate-fade flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl bg-surface py-4 pr-4 pl-5', h.status === 'resolved' && 'opacity-75')}>
               <HazardSign kind={h.kind} size={50} />
               <div className="min-w-[220px] flex-1">
                 <h2 className="flex flex-wrap items-center gap-2 text-[18px]">{t(`hazard.${h.kind}`)}{route.has(h.id) && <Pill tone="amber">{t('hazard.onRoute')}</Pill>}{h.review === 'pending' && <Pill>{t('hazard.pending')}</Pill>}</h2>

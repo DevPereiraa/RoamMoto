@@ -25,11 +25,11 @@ export function OpsView() {
   return (
     <ViewFrame title={t('ops.title')} subtitle={t('ops.subtitle')} actions={<Button icon={<RotateCcw size={17} />} onClick={() => ui.setConfirmReset(true)}>{t('account.resetData')}</Button>}>
       <section aria-label={t('ops.scenarios')} className="grid gap-2 sm:grid-cols-3">
-        {SCENARIOS.map(({ id, Icon }) => { const on = data.scenario === id; return <button key={id} type="button" aria-pressed={on} onClick={() => load(id)} className={clsx('rounded-[28px] p-5 text-left transition', on ? 'bg-plate text-white' : 'bg-surface hover:bg-raised')}><Icon size={22} strokeWidth={1.7} className={on ? 'text-[#ffb84a]' : ''} /><span className="mt-3 block text-[18px]">{t(`ops.scenario.${id}`)}</span><span className={clsx('mt-0.5 block text-[14px] leading-snug', on ? 'text-plate-muted' : 'text-muted')}>{t(`ops.scenario.${id}.hint`)}</span></button> })}
+        {SCENARIOS.map(({ id, Icon }) => { const on = data.scenario === id; return <button key={id} type="button" aria-pressed={on} onClick={() => load(id)} className={clsx('rounded-2xl p-5 text-left transition', on ? 'bg-plate text-white' : 'bg-surface hover:bg-raised')}><Icon size={22} strokeWidth={1.7} className={on ? 'text-[#ffcd1c]' : ''} /><span className="mt-3 block text-[18px]">{t(`ops.scenario.${id}`)}</span><span className={clsx('mt-0.5 block text-[14px] leading-snug', on ? 'text-plate-muted' : 'text-muted')}>{t(`ops.scenario.${id}.hint`)}</span></button> })}
       </section>
 
       <h2 className="mt-8 mb-3 text-[22px]">{t('ops.zones')}</h2>
-      <div className="rounded-[28px] bg-surface px-6 py-2">
+      <div className="rounded-2xl bg-surface px-6 py-2">
         {ZONES.map((z) => {
           const st = data.allStations.filter((s) => s.zone === z), cap = st.reduce((a, s) => a + s.capacity, 0), av = st.reduce((a, s) => a + s.available, 0), dk = st.reduce((a, s) => a + s.docked, 0), empty = st.filter((s) => s.available === 0)
           return (
@@ -43,10 +43,10 @@ export function OpsView() {
       </div>
 
       <h2 className="mt-8 mb-3 text-[22px]">{t('ops.queue')} <span className="tnum text-[16px] text-muted">{pending.length}</span></h2>
-      {pending.length === 0 && <p className="rounded-[28px] bg-surface px-6 py-6 text-muted">{t('ops.queueEmpty')}</p>}
+      {pending.length === 0 && <p className="rounded-2xl bg-surface px-6 py-6 text-muted">{t('ops.queueEmpty')}</p>}
       <ul className="grid gap-2">
         {pending.map((h) => (
-          <li key={h.id} className="flex flex-wrap items-center gap-4 rounded-[28px] bg-surface p-4">
+          <li key={h.id} className="flex flex-wrap items-center gap-4 rounded-2xl bg-surface p-4">
             <HazardSign kind={h.kind} size={44} />
             <div className="min-w-[200px] flex-1"><p className="flex flex-wrap items-center gap-3 text-[17px]">{t(`hazard.${h.kind}`)}<SeverityMark level={h.severity} /></p><p className="text-[15px]">{i18n.text(h.note) || t('hazard.noNote')}</p><p className="text-[14px] text-muted">{roadName(h.at.edge, t)} · {i18n.ago(h.reportedAt)}</p></div>
             <div className="flex gap-1.5"><IconButton label={t('hazard.showOnMap')} onClick={() => { ui.selectStation(null); ui.selectHazard(h.id); ui.previewTrip(null); ui.setView('map'); ui.focusOn({ ...locate(h.at), k: 1.4 }) }}><MapPin size={18} /></IconButton><IconButton label={t('ops.dismiss')} onClick={() => { data.removeHazard(h.id); toast('toast.reportDismissed', undefined, 'info') }}><X size={18} /></IconButton><Button tone="amber" icon={<Check size={17} />} onClick={() => { data.confirmHazard(h.id); toast('toast.reportConfirmed', { kind: h.kind }) }}>{t('ops.confirm')}</Button></div>
@@ -56,7 +56,7 @@ export function OpsView() {
 
       <h2 className="mt-8 mb-1 text-[22px]">{t('ops.rebalance')}</h2>
       <p className="mb-3 text-muted">{t('ops.rebalanceHint')}</p>
-      <ul className="rounded-[28px] bg-surface px-5 py-1">
+      <ul className="rounded-2xl bg-surface px-5 py-1">
         {docked.map((m) => {
           const held = m.status === 'reserved' || m.status === 'riding'
           return (

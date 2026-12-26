@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { seedMotos } from '../mocks/motos'
 import { buildData, defaultFilters } from '../mocks/seed'
 import type { DataState, Filters, Hazard, HazardKind, Leg, Notice, RoadPos, ScenarioId, Severity, StationInfo, Trip } from '../types'
 import { edgeById, legsLength, toMeters } from '../utils/network'
@@ -16,7 +17,10 @@ function withNotice(s: DataState, key: string, params?: Notice['params'], tone: 
 function loadData(): DataState {
   const saved = storage.get<DataState>('data')
   const valid = saved && saved.hazards.every((h) => edgeById.has(h.at.edge)) && saved.trips.every((t) => t.legs.every((l) => edgeById.has(l.edge)))
-  return valid ? saved : buildData()
+  if (!valid) return buildData()
+  // What the user changed is kept, the catalog side of each moto always comes from the current seed.
+  const seed = new Map(seedMotos().map((m) => [m.id, m]))
+  return { ...saved, motos: saved.motos.map((m) => { const q = seed.get(m.id); return q ? { ...m, model: q.model, category: q.category, engine: q.engine, power: q.power, fullRangeKm: q.fullRangeKm, note: q.note } : m }) }
 }
 
 function useDataStore() {

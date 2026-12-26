@@ -1,5 +1,5 @@
 // Paints the RoamMoto world: eroded heightmap -> slope-aware roads -> day/night satellite plates.
-// Output: public/terrain-{day,night}.webp, public/clouds.webp, src/mocks/network.json
+// Output: public/terrain-{day,night}.webp, src/mocks/network.json
 import { writeFileSync } from 'node:fs'
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'
 import sharp from 'sharp'
@@ -195,42 +195,40 @@ function paint(from, to) { for (let j = from; j < to; j++) for (let i = 0; i < O
   const e = i < OW - 1 ? hi[k + 1] : v, w = i ? hi[k - 1] : v, n = j ? hi[k - OW] : v, s = j < OH - 1 ? hi[k + OW] : v
   let c, nc
   if (v <= 0.0005) {
-    const d = clamp(-v / 0.11 + 0.35 * fbm(x / 170, y / 230, 4) * smooth(0.004, 0.05, -v)), wv = 0.5 + 0.5 * noise(x / 9 + 2 * noise(x / 40, y / 40), y / 5)
-    c = mix([98, 118, 110], [27, 50, 58], smooth(0, 0.75, d)); c = c.map((q) => q * (0.93 + 0.1 * wv))
-    const foam = smooth(0.022, 0, d + 0.012 * noise(x / 12, y / 12)); c = mix(c, [226, 220, 206], foam * 0.75)
-    nc = [c[0] * 0.2 + 3, c[1] * 0.28 + 6, c[2] * 0.42 + 12]
+    // water: flat tints that step down with depth, like a printed chart
+    const d = clamp(-v / 0.11), step = Math.floor(d * 5) / 5, edge = smooth(0.03, 0, d)
+    c = mix(mix([178, 214, 221], [120, 176, 193], step), [226, 240, 240], edge * 0.8)
+    nc = mix(mix([16, 46, 58], [8, 26, 38], step), [44, 88, 96], edge * 0.7)
   } else {
     const nx = -(e - w) * 0.5 * Z, ny = -(s - n) * 0.5 * Z, il = 1 / Math.sqrt(nx * nx + ny * ny + 1)
-    let lit = Math.max(0, (nx * sun[0] + ny * sun[1] + sun[2]) * il), sh = 1
+    const lit = Math.max(0, (nx * sun[0] + ny * sun[1] + sun[2]) * il)
+    let sh = 1
     for (let t = 1.5, st = 1; t < 74; t += st, st *= 1.09) {
       const a = (i + sdx * t) | 0, b = (j + sdy * t) | 0; if (a < 0 || b < 0 || a >= OW || b >= OH) break
       const dz = (hi[b * OW + a] - v) * Z - rise * t; if (dz > 0) { sh = Math.max(0, 1 - dz * 0.22); if (sh === 0) break }
     }
-    const rk = rockM[k], tone = fbm(x / 160, y / 160, 3) + 0.5, sand = mix([150, 119, 95], [114, 85, 67], clamp(tone)), strata = 0.5 + 0.5 * Math.sin(v * 210 + 5 * noise(x / 50, y / 50))
-    c = mix(sand, mix([150, 108, 82], [98, 69, 54], strata), rk)
-    c = mix([204, 178, 140], c, smooth(0.0, 0.035, v)) // beach
-    const b = build[k]; let glow = 0
+    // elevation tints: meadow, sage, stone, chalk
+    const m = v * 980, wood = clamp(0.5 + 1.5 * fbm(x / 210 + 9, y / 210, 4)) * smooth(520, 260, m) * (1 - rockM[k] * 0.8)
+    c = m < 160 ? mix([226, 233, 208], [205, 220, 184], m / 160) : m < 420 ? mix([205, 220, 184], [199, 208, 184], (m - 160) / 260) : mix([199, 208, 184], [238, 239, 232], clamp((m - 420) / 380))
+    c = mix(c, [158, 194, 150], wood * 0.75)
+    nc = mix(mix([15, 38, 32], [30, 58, 51], clamp(m / 700)), [12, 46, 35], wood * 0.7)
+    const relief = 0.62 + 0.4 * (0.45 + 0.55 * sh) * (lit / sun[2])
+    c = c.map((q, z) => q * clamp(lerp(1, relief, 0.72), 0.5, 1.09) + (relief < 0.9 ? [0, 2, 7][z] * (0.9 - relief) * 4 : 0))
+    nc = nc.map((q) => q * clamp(relief, 0.45, 1.3) * 1.06)
+    const b = build[k]
     if (b) {
       const cm = smooth(0.45, 0.6, cityMask(x, y))
-      const bc = b === 1 ? [112, 101, 92] : b === 3 ? mix([84, 82, 58], [62, 66, 46], noise(x / 6, y / 6) + 0.5) : mix([206, 186, 164], roofTone[k] > 0.62 ? [150, 92, 68] : [138, 126, 118], roofTone[k])
-      c = mix(c, bc, cm); if (b === 1) glow = 0.32 * cm; if (b === 2 && hash(i >> 2, j >> 2, 9) > 0.93) glow = 1.1 * cm
+      c = mix(c, b === 1 ? [246, 245, 238] : b === 3 ? [170, 205, 155] : mix([216, 219, 211], [198, 204, 197], roofTone[k]), cm)
+      nc = mix(nc, b === 1 ? [48, 66, 56] : b === 3 ? [18, 58, 42] : mix([27, 44, 38], [34, 54, 46], roofTone[k]), cm)
+      if (b === 2 && hash(i >> 2, j >> 2, 9) > 0.95) nc = mix(nc, [236, 196, 84], 0.8 * cm)
+    } else {
+      // contour every 40 m, a heavier one every 200 m
+      const g = Math.hypot(e - w, s - n) * 0.5 * 980 / 40 + 1e-4, f = m / 40, near = Math.round(f), major = near % 5 === 0
+      const line = smooth(major ? 1.25 : 0.85, major ? 0.45 : 0.2, Math.abs(f - near) / g) * smooth(6, 11, samp(roadD, x, y)) * (near > 0 ? 1 : 0) * smooth(0.55, 0.3, g)
+      c = mix(c, [92, 128, 102], line * (major ? 0.72 : 0.36)); nc = mix(nc, [104, 158, 134], line * (major ? 0.5 : 0.24))
     }
-    if (!b && v > 0.02) { // shrubs: jittered dots, denser in the washes
-      const g = 6.4, X = x * 0.83 + y * 0.56 + 7 * noise(x / 23, y / 23), Y = y * 0.83 - x * 0.56 + 7 * noise(x / 23 + 5, y / 23), a = Math.floor(X / g), q = Math.floor(Y / g), px = (a + 0.3 + 0.4 * hash(a, q, 5)) * g, py = (q + 0.3 + 0.4 * hash(a, q, 6)) * g, rr = 0.5 + 1.6 * hash(a, q, 7) ** 2
-      const dens = clamp(0.42 + 0.9 * noise(x / 110, y / 110)) * (1 - rk * 0.75) * smooth(5, 11, samp(roadD, x, y))
-      if (hash(a, q, 8) < dens) { const dd = Math.hypot(X - px, Y - py); if (dd < rr) c = mix([52, 48, 32], c, smooth(rr * 0.6, rr, dd)); else if (Math.hypot(X - px - 1.6, Y - py) < rr) sh *= 0.5 }
-    }
-    const rd = samp(roadD, x, y); if (rd < 7 && !b) c = mix(mix([168, 142, 118], c, 0.4), c, smooth(2, 7, rd))
-    const gi = Math.min(W - 1, i / S | 0), gj = Math.min(H - 1, j / S | 0), ao = clamp(1 - ((hg(gi - 5, gj) + hg(gi + 5, gj) + hg(gi, gj - 5) + hg(gi, gj + 5)) / 4 - v) * 9, 0.55, 1.12)
-    const L = lit * sh
-    const amb = [0.27, 0.25, 0.27], key = [1.36, 1.2, 1.02]
-    const base = c
-    c = base.map((q, z) => q * (amb[z] * ao + key[z] * L) * 0.86)
-    const grey = c[0] * 0.3 + c[1] * 0.55 + c[2] * 0.15; c = c.map((q) => lerp(grey, q, 0.8))
-    nc = [base[0] * (0.1 + 0.36 * L) * ao, base[1] * (0.14 + 0.47 * L) * ao, base[2] * (0.24 + 0.78 * L) * ao]
-    if (glow) { nc[0] += 150 * glow; nc[1] += 96 * glow; nc[2] += 44 * glow }
   }
-  for (let z = 0; z < 3; z++) { const q = clamp(c[z] / 255, 0, 1.6); day[k * 3 + z] = 255 * clamp(q < 0.7 ? q : 0.7 + (q - 0.7) * 0.55); night[k * 3 + z] = clamp(nc[z], 0, 255) }
+  for (let z = 0; z < 3; z++) { day[k * 3 + z] = clamp(c[z], 0, 255); night[k * 3 + z] = clamp(nc[z], 0, 255) }
 } }
 
 /* ---------- orchestration ---------- */
@@ -284,18 +282,10 @@ log('sculpted')
 await run(bands.map((b) => ({ job: 'paint', ...b })))
 log('painted')
 pool.forEach((w) => w.terminate())
-// clouds with soft alpha
-const CW = 1200, CH = 900, cl = Buffer.alloc(CW * CH * 4)
-for (let j = 0; j < CH; j++) for (let i = 0; i < CW; i++) {
-  const x = i * 2, y = j * 2, q = fbm(x / 520 + 0.6 * fbm(x / 300, y / 300, 3), y / 400 + 0.6 * fbm(x / 300 + 30, y / 300, 3), 7)
-  const a = smooth(0.07, 0.5, q + 0.1 * noise(x / 900 + 3, y / 700)), k = (j * CW + i) * 4
-  cl[k] = 236; cl[k + 1] = 222; cl[k + 2] = 210; cl[k + 3] = 235 * a
-}
 const raw = { raw: { width: OW, height: OH, channels: 3 } }
 await Promise.all([
   sharp(Buffer.from(day.buffer), raw).webp({ quality: 74, effort: 4 }).toFile('public/terrain-day.webp'),
   sharp(Buffer.from(night.buffer), raw).webp({ quality: 72, effort: 4 }).toFile('public/terrain-night.webp'),
-  sharp(cl, { raw: { width: CW, height: CH, channels: 4 } }).blur(1.2).webp({ quality: 60, alphaQuality: 70 }).toFile('public/clouds.webp'),
 ])
 log('done')
 }
