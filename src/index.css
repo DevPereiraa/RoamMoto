@@ -3,62 +3,55 @@
 
 :root {
   color-scheme: light;
-  --backdrop: #e6ebe4;
-  --panel: #f3f6f1;
-  --view: #f3f6f1;
+  --backdrop: #a9a9a7;
+  --panel: #dbdcd7;
+  --view: #ebebe7;
   --surface: #ffffff;
-  --raised: #e8eee7;
-  --control: #ffffff;
-  --ink: #10231c;
-  --muted: #4f6158;
-  --line: #10231c1f;
-  --track: #c2cdc5;
-  --amber: #ffcd1c;
-  --amber-ink: #1a1603;
-  --amber-text: #755700;
-  --danger: #c5261f;
-  --danger-soft: #fbe4e1;
-  --ok: #0b6848;
-  --ok-soft: #d8ede2;
-  --sign: #0a5a41;
-  --rail: #0a4a37;
-  --plate: #0c3a2c;
-  --plate-muted: #a9c6b9;
-  --plate-pill: #1d5241;
-  --lift: 0 6px 20px -8px #0c2b2050, 0 0 0 1px #10231c14;
+  --raised: #eeeeeb;
+  --control: #e6e7e3;
+  --ink: #161615;
+  --muted: #5c5d59;
+  --line: #00000017;
+  --track: #cfd0ca;
+  --amber: #ffb238;
+  --amber-ink: #1d1405;
+  --amber-text: #8a5200;
+  --danger: #c4232b;
+  --danger-soft: #fbe3e2;
+  --ok: #23714a;
+  --ok-soft: #dcefe3;
+  --plate: #232323;
+  --plate-muted: #a9a9a6;
+  --plate-pill: #40403f;
+  --shell-shadow: 0 40px 70px -24px #00000080;
 }
 [data-theme=dark] {
   color-scheme: dark;
-  --backdrop: #08130f;
-  --panel: #0e1d18;
-  --view: #0e1d18;
-  --surface: #162a23;
-  --raised: #20382f;
-  --control: #162a23;
-  --ink: #edf5f0;
-  --muted: #a0b7ac;
-  --line: #ffffff1f;
-  --track: #3a544a;
-  --amber: #ffd43a;
-  --amber-ink: #1a1603;
-  --amber-text: #ffd968;
-  --danger: #ff8b82;
-  --danger-soft: #4a211d;
-  --ok: #82d9b0;
-  --ok-soft: #17402f;
-  --sign: #0d6e50;
-  --rail: #0b2b21;
-  --plate: #0a2a20;
-  --plate-muted: #9fbbaf;
-  --plate-pill: #1b4637;
-  --lift: 0 8px 24px -8px #000000a0, 0 0 0 1px #ffffff1a;
+  --backdrop: #0a0b0c;
+  --panel: #1b1c1e;
+  --view: #141517;
+  --surface: #26282b;
+  --raised: #34373b;
+  --control: #2b2d30;
+  --ink: #f3f2ee;
+  --muted: #a6a7a4;
+  --line: #ffffff1c;
+  --track: #45484d;
+  --amber: #ffb84a;
+  --amber-ink: #1d1405;
+  --amber-text: #ffc566;
+  --danger: #ff7a74;
+  --danger-soft: #47211f;
+  --ok: #7fd3a2;
+  --ok-soft: #1f3a2b;
+  --plate: #101112;
+  --plate-muted: #a0a19e;
+  --plate-pill: #303235;
+  --shell-shadow: 0 0 0 1px #ffffff14, 0 40px 80px -20px #000;
 }
 
 @theme inline {
-  --font-sans: "Barlow", system-ui, sans-serif;
-  --font-sign: "Barlow Condensed", "Barlow", system-ui, sans-serif;
-  --color-sign: var(--sign);
-  --color-rail: var(--rail);
+  --font-sans: "Urbanist Variable", "Urbanist", "Century Gothic", system-ui, sans-serif;
   --color-backdrop: var(--backdrop);
   --color-panel: var(--panel);
   --color-view: var(--view);
@@ -94,17 +87,20 @@
   button, select, summary, [role=button] { cursor: pointer }
   button:disabled { cursor: not-allowed }
   :focus-visible { outline: 2.5px solid var(--amber); outline-offset: 2px }
-  h1, h2, h3 { text-wrap: balance; font-family: var(--font-sign); font-weight: 600; letter-spacing: .002em }
+  h1, h2, h3 { text-wrap: balance }
   ::selection { background: var(--amber); color: var(--amber-ink) }
 }
-/* Controls that float over the map. */
-@utility lift { background: var(--surface); color: var(--ink); box-shadow: var(--lift) }
-/* Highway sign: green plate with the thin white inner border. */
-@utility road-sign { background: var(--sign); color: #fff; border-radius: 16px; box-shadow: inset 0 0 0 3px var(--sign), inset 0 0 0 5px #ffffffd9 }
-@utility figure { font-family: var(--font-sign); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.005em }
+@utility glass {
+  background: #5b524bb0;
+  background: linear-gradient(140deg, #8d827ab8, #4c443eb8);
+  color: #fff;
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+@utility glass-ring { box-shadow: inset 0 0 0 1px #ffffff40 }
 @utility thin-scroll { scrollbar-width: thin; scrollbar-color: var(--track) transparent }
 @utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none } }
 @utility tnum { font-variant-numeric: tabular-nums }
+[data-theme=dark] .glass { background: linear-gradient(140deg, #4b5058c4, #23262bc4) }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important }

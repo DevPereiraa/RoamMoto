@@ -18,7 +18,7 @@ function loadData(): DataState {
   const saved = storage.get<DataState>('data')
   const valid = saved && saved.hazards.every((h) => edgeById.has(h.at.edge)) && saved.trips.every((t) => t.legs.every((l) => edgeById.has(l.edge)))
   if (!valid) return buildData()
-  // What the user changed is kept, the catalog side of each moto always comes from the current seed.
+  // What the user changed is kept, the catalog side of each moto always comes from the seed.
   const seed = new Map(seedMotos().map((m) => [m.id, m]))
   return { ...saved, motos: saved.motos.map((m) => { const q = seed.get(m.id); return q ? { ...m, model: q.model, category: q.category, engine: q.engine, power: q.power, fullRangeKm: q.fullRangeKm, note: q.note } : m }) }
 }

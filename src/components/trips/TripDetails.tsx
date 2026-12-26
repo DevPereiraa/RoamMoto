@@ -25,15 +25,15 @@ export function TripDetails({ trip }: { trip: Trip }) {
   const facts = [[t('trip.duration'), i18n.minutes(trip.durationMin)], [t('trip.distance'), i18n.distance(trip.distanceM)], [t('trip.average'), `${i18n.n(trip.distanceM / 1000 / (trip.durationMin / 60))} km/h`], [t('trip.cost'), i18n.money(trip.cost)]]
   return (
     <Modal variant="drawer" title={t('trip.title', { from: from.name, to: to.name })} onClose={() => ui.openTrip(null)} footer={<>
-      <Button icon={<Repeat size={17} />} onClick={() => { if (nav.planTo(to)) toast('toast.routeSet', { station: to.name }); ui.openTrip(null); ui.previewTrip(null); ui.selectStation(null); ui.setView('map') }}>{t('trip.repeat')}</Button>
+      <Button icon={<Repeat size={17} />} onClick={() => { if (nav.planTo(to)) toast('toast.routeSet', { station: to.name }); ui.openTrip(null); ui.previewTrip(null); ui.selectStation(to.id); ui.setView('map') }}>{t('trip.repeat')}</Button>
       <Button tone="amber" icon={<MapIcon size={17} />} onClick={() => { show(trip); ui.openTrip(null) }}>{t('trip.showOnMap')}</Button></>}>
       <p className="text-muted first-letter:uppercase">{i18n.fullDay(trip.startedAt)}, {i18n.time(trip.startedAt)}</p>
-      <RouteThumb legs={trip.legs} ratio={1.7} className="mt-4 aspect-[1.7] w-full rounded-2xl bg-plate" />
+      <RouteThumb legs={trip.legs} ratio={1.7} className="mt-4 aspect-[1.7] w-full rounded-[28px] bg-plate" />
       <dl className="tnum mt-5 grid grid-cols-2 gap-x-6 gap-y-4">{facts.map(([k, v]) => <div key={k}><dt className="text-[14px] text-muted">{k}</dt><dd className="text-[22px] leading-tight">{v}</dd></div>)}</dl>
       <h3 className="mt-7 mb-3 text-[17px]">{t('route.elevation')}</h3>
       <ElevationProfile path={path} marks={known.map((h) => ({ s: h.s, id: h.hazard.id }))} interactive />
       <h3 className="mt-7 mb-2 text-[17px]">{t('trip.moto')}</h3>
-      <button type="button" onClick={() => { ui.selectMoto(moto.id); ui.openTrip(null); ui.setSheet('half') }} className="flex w-full items-center justify-between rounded-2xl bg-surface px-4 py-3 text-left hover:bg-raised"><span>{moto.model}</span><span className="tnum text-muted">#{moto.code} · {moto.engine}</span></button>
+      <button type="button" onClick={() => { ui.selectMoto(moto.id); ui.openTrip(null); ui.setSheet('half') }} className="flex w-full items-center justify-between rounded-[20px] bg-surface px-4 py-3 text-left hover:bg-raised"><span>{moto.model}</span><span className="tnum text-muted">#{moto.code} · {moto.engine}</span></button>
       <h3 className="mt-7 mb-2 text-[17px]">{t('trip.hazardsNow')}</h3>
       {known.length === 0 && <p className="text-muted">{t('trip.noHazards')}</p>}
       <ul>{known.map(({ hazard: h }) => { const Icon = hazardIcons[h.kind]; return <li key={h.id} className="flex gap-3 border-t border-line py-3"><Icon size={19} strokeWidth={1.7} className="mt-0.5 shrink-0" /><span>{t(`hazard.${h.kind}`)}<span className="block text-[14px] text-muted">{i18n.text(h.note)}</span></span></li> })}</ul>

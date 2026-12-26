@@ -18,11 +18,11 @@ npm run dev
 | `npm run dev` | Servidor de desenvolvimento |
 | `npm run build` | Checagem de tipos e build de produção |
 | `npm run typecheck` | Só a checagem de tipos |
-| `npm run terrain` | Gera de novo o terreno e a malha viária |
+| `npm run terrain` | Gera de novo o terreno, as nuvens e a malha viária |
 
 ## O que dá para fazer
 
-- **Mapa e rotas:** arrastar, zoom, girar conforme a direção, abrir estações, traçar rotas, simular a viagem e desviar de perigos. O livro de rota ao lado lista cada perigo pela distância que falta.
+- **Mapa e rotas:** arrastar, zoom, girar conforme a direção, abrir estações, traçar rotas, simular a viagem e desviar de perigos.
 - **Estações:** 19 estações com vagas, motos, distância a pé e comparação lado a lado.
 - **Garagem:** 38 motos de dez modelos reais, com fotos e filtros por categoria, autonomia e disponibilidade, e reserva simulada.
 - **Perigos:** lista por severidade e zona. Para relatar um novo, toque na estrada.
@@ -33,7 +33,7 @@ Interface em inglês, espanhol e português, com temas claro e escuro.
 
 ## Como o mapa funciona
 
-Não há API de mapas. O script `scripts/generate-terrain.mjs` cria um relevo com erosão, acha o caminho de menor esforço entre os pontos da malha e pinta a carta topográfica nas versões de dia e de noite. As estradas saem em `src/mocks/network.json` com a altitude de cada ponto. Por isso as rotas, as distâncias, os desvios (Dijkstra) e os perfis de elevação vêm do mesmo terreno que aparece na tela.
+Não há API de mapas. O script `scripts/generate-terrain.mjs` cria um relevo com erosão, acha o caminho de menor esforço entre os pontos da malha e pinta as versões de dia e de noite. As estradas saem em `src/mocks/network.json` com a altitude de cada ponto. Por isso as rotas, as distâncias, os desvios (Dijkstra) e os perfis de elevação vêm do mesmo terreno que aparece na tela.
 
 ## Fotos
 

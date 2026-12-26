@@ -27,7 +27,7 @@ export function Modal({ title, onClose, children, footer, variant = 'dialog' }: 
   }, [])
   return createPortal(
     <div className={clsx('fixed inset-0 z-50 flex animate-fade bg-black/50 max-sm:items-end', variant === 'drawer' ? 'justify-end sm:p-4' : 'items-center justify-center sm:p-6')} onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div ref={ref} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} className={clsx('flex w-full flex-col overflow-hidden bg-panel text-ink outline-none max-sm:max-h-[92dvh] max-sm:rounded-t-3xl sm:rounded-2xl', variant === 'drawer' ? 'sm:h-full sm:max-w-[460px] sm:animate-slide max-sm:animate-rise' : 'max-h-full animate-rise sm:max-w-[500px]')}>
+      <div ref={ref} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} className={clsx('flex w-full flex-col overflow-hidden bg-panel text-ink outline-none max-sm:max-h-[92dvh] max-sm:rounded-t-[32px] sm:rounded-[36px]', variant === 'drawer' ? 'sm:h-full sm:max-w-[460px] sm:animate-slide max-sm:animate-rise' : 'max-h-full animate-rise sm:max-w-[500px]')}>
         <header className="flex items-center justify-between gap-4 px-6 pt-5 pb-3">
           <h2 className="text-[23px] leading-tight">{title}</h2>
           <IconButton label={t('action.close')} onClick={onClose}><X size={19} /></IconButton>

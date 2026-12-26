@@ -3,7 +3,7 @@ import { dictionaries, type TKey } from '../locales'
 import type { Lang, Localized, Mode, Theme } from '../types'
 import { storage } from '../utils/storage'
 
-interface Prefs { theme?: Theme; lang?: Lang; mode?: Mode }
+interface Prefs { theme?: Theme; lang?: Lang; mode?: Mode; split?: number }
 const LOCALE: Record<Lang, string> = { en: 'en-US', es: 'es-ES', pt: 'pt-BR' }
 const systemTheme = (): Theme => (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
 
@@ -34,13 +34,13 @@ function makeI18n(lang: Lang) {
 }
 export type I18n = ReturnType<typeof makeI18n>
 
-interface PrefsApi { theme: Theme; lang: Lang; mode: Mode; i18n: I18n; update: (p: Prefs) => void; reset: () => void }
+interface PrefsApi { theme: Theme; lang: Lang; mode: Mode; split: number; i18n: I18n; update: (p: Prefs) => void; reset: () => void }
 const Ctx = createContext<PrefsApi>(null!)
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [saved, setSaved] = useState<Prefs>(() => storage.get<Prefs>('prefs') ?? {})
   const [system, setSystem] = useState<Theme>(systemTheme)
-  const theme = saved.theme ?? system, lang = saved.lang ?? 'en', mode = saved.mode ?? 'rider'
+  const theme = saved.theme ?? system, lang = saved.lang ?? 'en', mode = saved.mode ?? 'rider', split = saved.split ?? 0.665
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)'), on = () => setSystem(systemTheme())
@@ -54,7 +54,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   // Only explicit choices are written, so the system theme keeps applying until the user picks one.
   const update = useCallback((p: Prefs) => setSaved((s) => { const next = { ...s, ...p }; storage.set('prefs', next); return next }), [])
   const reset = useCallback(() => { storage.remove('prefs'); setSaved({}) }, [])
-  const api = useMemo(() => ({ theme, lang, mode, i18n, update, reset }), [theme, lang, mode, i18n, update, reset])
+  const api = useMemo(() => ({ theme, lang, mode, split, i18n, update, reset }), [theme, lang, mode, split, i18n, update, reset])
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>
 }
 export const usePrefs = () => useContext(Ctx)

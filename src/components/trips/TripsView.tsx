@@ -31,7 +31,7 @@ export function TripsView() {
           {list.map((q) => {
             const m = motoOf(q.motoId)
             return (
-              <li key={q.id} className="flex animate-fade items-stretch overflow-hidden rounded-2xl bg-surface">
+              <li key={q.id} className="flex animate-fade items-stretch overflow-hidden rounded-[28px] bg-surface">
                 <RouteThumb legs={q.legs} ratio={1.2} className="w-[104px] shrink-0 self-stretch bg-plate sm:w-[158px]" />
                 <button type="button" onClick={() => ui.openTrip(q.id)} className="tnum min-w-0 flex-1 py-4 pl-5 text-left">
                   <span className="flex flex-wrap items-center gap-2 text-[14px] text-muted">{i18n.day(q.startedAt)}, {i18n.time(q.startedAt)}{q.fresh && <Pill tone="amber">{t('trip.new')}</Pill>}</span>

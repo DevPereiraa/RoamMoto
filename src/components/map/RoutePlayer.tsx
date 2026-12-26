@@ -1,27 +1,28 @@
 import clsx from 'clsx'
-import { Pause, Play, X } from 'lucide-react'
+import { Navigation, Pause, Play, X } from 'lucide-react'
 import { useNavigation } from '../../contexts/NavigationContext'
 import { useI18n } from '../../contexts/PreferencesContext'
+import { IconButton } from '../ui/Button'
 import { ElevationProfile } from '../ui/RouteGraphics'
 
 const SPEEDS = [1, 4, 12]
-/** Route simulator as a direction sign: where to, how far, and the controls. */
-export function RoutePlayer({ className, profile }: { className?: string; profile?: boolean }) {
+/** Route simulator: play, speed, distance left and the elevation still to come. */
+export function RoutePlayer({ className }: { className?: string }) {
   const nav = useNavigation(), i18n = useI18n(), { t } = i18n
   if (!nav.journey || !nav.path) return null
-  const btn = 'h-11 rounded-xl bg-white/15 font-semibold hover:bg-white/25'
+  const marks = nav.onRoute.map((h) => ({ s: h.s, id: h.hazard.id }))
   return (
-    <section aria-label={t('player.title')} className={clsx('road-sign px-5 pt-4 pb-4', className)}>
-      <p className="truncate font-sign text-[21px] leading-tight font-semibold">{nav.dest?.name}</p>
-      <div className="flex items-end justify-between gap-3">
-        <p className="figure leading-none whitespace-nowrap"><span className="text-[42px] leading-none">{i18n.distance(nav.remaining)}</span><span className="ml-2 text-[19px] text-white/85">{i18n.minutes(nav.eta)}</span></p>
-        <div className="flex gap-1.5">
-          {!nav.riding && <button type="button" aria-label={t('player.end')} onClick={nav.stop} className={clsx(btn, 'grid w-11 place-items-center')}><X size={18} /></button>}
-          <button type="button" aria-label={t('player.speed', { speed: nav.speed })} onClick={() => nav.setSpeed(SPEEDS[(SPEEDS.indexOf(nav.speed) + 1) % SPEEDS.length])} className={clsx(btn, 'tnum w-12 text-[15px]')}>{nav.speed}×</button>
-          <button type="button" aria-label={t(nav.playing ? 'player.pause' : 'player.play')} onClick={() => nav.setPlaying(!nav.playing)} className="grid h-11 w-14 place-items-center rounded-xl bg-[#ffcd1c] text-[#1a1603] transition hover:brightness-105 active:scale-95">{nav.playing ? <Pause size={21} fill="currentColor" strokeWidth={0} /> : <Play size={21} fill="currentColor" strokeWidth={0} />}</button>
+    <section aria-label={t('player.title')} className={clsx('glass glass-ring animate-rise rounded-[30px] p-3', className)}>
+      <div className="flex items-center gap-3">
+        <button type="button" aria-label={t(nav.playing ? 'player.pause' : 'player.play')} onClick={() => nav.setPlaying(!nav.playing)} className="grid size-12 shrink-0 place-items-center rounded-full bg-[#ffb238] text-[#1d1405] transition hover:brightness-105 active:scale-95">{nav.playing ? <Pause size={21} fill="currentColor" strokeWidth={0} /> : <Play size={21} fill="currentColor" strokeWidth={0} className="ml-0.5" />}</button>
+        <div className="min-w-0 flex-1">
+          <p className="tnum text-[18px] leading-tight whitespace-nowrap max-sm:text-[15.5px]">{i18n.distance(nav.remaining)} <span className="text-white/80">{t('player.left')} · {i18n.minutes(nav.eta)}</span></p>
+          <p className="flex items-center gap-1.5 truncate text-[14px] text-white/85"><Navigation size={13} className="shrink-0" />{nav.dest?.name}</p>
         </div>
+        <button type="button" aria-label={t('player.speed', { speed: nav.speed })} onClick={() => nav.setSpeed(SPEEDS[(SPEEDS.indexOf(nav.speed) + 1) % SPEEDS.length])} className="tnum h-10 min-w-11 rounded-full bg-white/15 px-3 text-[14px] font-semibold hover:bg-white/25">{nav.speed}×</button>
+        {!nav.riding && <IconButton tone="glass" className="size-10!" label={t('player.end')} onClick={nav.stop}><X size={17} /></IconButton>}
       </div>
-      {profile && <div className="mt-2"><ElevationProfile path={nav.path} progress={nav.s} marks={nav.onRoute.map((h) => ({ s: h.s, id: h.hazard.id }))} height={40} onDark /></div>}
+      <div className="mt-2 px-1"><ElevationProfile path={nav.path} progress={nav.s} marks={marks} height={46} onDark /></div>
     </section>
   )
 }

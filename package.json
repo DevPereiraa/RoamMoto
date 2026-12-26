@@ -11,8 +11,7 @@
     "terrain": "node scripts/generate-terrain.mjs"
   },
   "dependencies": {
-    "@fontsource/barlow": "^6.0.0",
-    "@fontsource/barlow-condensed": "^6.0.0",
+    "@fontsource-variable/urbanist": "^6.0.0",
     "clsx": "^2.1.1",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",

@@ -1,6 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import type { DataState, RoadPos, ViewId } from '../types'
-import { storage } from '../utils/storage'
+import type { RoadPos, ViewId } from '../types'
 
 export interface Focus { x: number; y: number; k?: number; bounds?: { x0: number; y0: number; x1: number; y1: number }; nonce: number }
 const VIEWS: ViewId[] = ['map', 'stations', 'fleet', 'hazards', 'trips', 'ops']
@@ -11,9 +10,9 @@ const parseHash = () => {
 
 function useUIStore() {
   const [view, setViewState] = useState<ViewId>(() => parseHash().view)
-  const [stationId, selectStation] = useState<string | null>(() => parseHash().station)
-  const [hazardId, selectHazard] = useState<string | null>(() => (parseHash().station || !matchMedia('(min-width: 1080px)').matches ? null : 'hz-01'))
-  const [motoId, selectMoto] = useState(() => storage.get<DataState>('data')?.rental?.motoId ?? 'mt-2841')
+  const [stationId, selectStation] = useState<string | null>(() => parseHash().station ?? 'st-12')
+  const [hazardId, selectHazard] = useState<string | null>(() => (parseHash().station ? null : 'hz-01'))
+  const [motoId, selectMoto] = useState('mt-2841')
   const [previewTripId, previewTrip] = useState<string | null>(null)
   const [tripDrawerId, openTrip] = useState<string | null>(null)
   const [bookingId, openBooking] = useState<string | null>(null)
