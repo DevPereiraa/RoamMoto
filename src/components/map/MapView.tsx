@@ -25,7 +25,7 @@ const CARD_W = 392, CARD_H = 318, HZ_W = 280
 export function MapView() {
   const { theme, i18n } = usePrefs(), { t } = i18n
   const data = useData(), nav = useNavigation(), ui = useUI(), toast = useToast(), desktop = useIsDesktop()
-  const map = useMapView(desktop ? START : { ...START, cy: 665 }), { view, size, project } = map
+  const map = useMapView(desktop ? START : { ...START, cy: 898, k: 0.58 }), { view, size, project } = map
   const [follow, setFollow] = useState(true), [headingUp, setHeadingUp] = useState(false)
 
   const trip = data.trips.find((q) => q.id === ui.previewTripId)
@@ -66,9 +66,9 @@ export function MapView() {
   const picking = ui.report?.stage === 'pick'
 
   const place = (p: { x: number; y: number }, w: number, h: number, side: 'left' | 'right') => {
-    const right = p.x + 30, left = p.x - 30 - w, fitsR = right + w < size.w - 12, fitsL = left > 12
+    const right = p.x + 30, left = p.x - 30 - w, fitsR = right + w < size.w - 12, fitsL = left > 40
     const x = side === 'right' ? (fitsR || !fitsL ? right : left) : fitsL || !fitsR ? left : right
-    return { x: Math.max(12, Math.min(size.w - w - 12, x)), y: Math.max(150, Math.min(size.h - h - (nav.journey && x < 420 ? 220 : 46), p.y - 10)) }
+    return { x: Math.max(desktop ? 40 : 12, Math.min(size.w - w - 12, x)), y: Math.max(150, Math.min(size.h - h - (nav.journey && x < 420 ? 220 : 46), p.y - 10)) }
   }
   const visible = (p: { x: number; y: number }) => !(p.x < 270 && p.y < 180) && p.x > -20 && p.y > (desktop ? 92 : 64) && p.x < size.w + 20 && p.y < size.h + 20
   const sp = station && project(station), hp = hazard && project(locate(hazard.at)), rp = project(rider)
@@ -132,7 +132,7 @@ export function MapView() {
       {!picking && desktop && hazard && hp && hPos && visible(hp) && <HazardCard key={hazard.id} hazard={hazard} className="absolute top-0 left-0 z-10 w-[280px]" style={{ left: hPos.x, top: hPos.y }} />}
       {!picking && desktop && station && sp && sPos && visible(sp) && <StationCard station={station} className="absolute z-10 w-[392px]" style={{ left: sPos.x, top: sPos.y }} />}
 
-      <div className="absolute right-4 bottom-[236px] z-10 flex flex-col gap-2 lg:right-8 lg:bottom-8">
+      <div className="absolute right-4 bottom-[176px] z-10 flex flex-col gap-2 lg:right-8 lg:bottom-8">
         <IconButton tone="glass" tip="left" aria-pressed={headingUp} label={t(headingUp ? 'map.northUp' : 'map.headingUp')} onClick={() => { fly({ b: headingUp ? 0 : -heading }); setHeadingUp(!headingUp) }}>
           <svg width="24" height="24" viewBox="-12 -12 24 24" style={{ transform: `rotate(${view.b}deg)` }}><path d="M0-10 4 0h-8Z" fill="#ff5a55" /><path d="M0 10 4 0h-8Z" fill="#fff" /></svg>
         </IconButton>
@@ -142,7 +142,7 @@ export function MapView() {
       </div>
 
       {desktop ? <RoutePlayer className="absolute bottom-8 left-8 z-10 w-[min(380px,calc(100%-130px))]" /> : (
-        <div className="absolute inset-x-3 bottom-[168px] z-10 mx-auto max-w-[460px]">
+        <div className="absolute inset-x-3 bottom-[172px] z-10 mx-auto max-w-[460px]">
           {!picking && station ? <StationCard station={station} className="mb-10" /> : !picking && hazard ? <HazardCard key={hazard.id} hazard={hazard} className="mr-auto mb-10 w-[290px]" /> : <RoutePlayer className="mr-14" />}
         </div>
       )}

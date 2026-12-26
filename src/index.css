@@ -78,7 +78,7 @@
 }
 @keyframes rise { from { opacity: 0; transform: translateY(10px) scale(.985) } }
 @keyframes fade { from { opacity: 0 } }
-@keyframes slide { from { transform: translateX(40px); opacity: 0 } }
+@keyframes slide { from { transform: translateX(-40px); opacity: 0 } }
 @keyframes ping-ring { from { transform: scale(.7); opacity: .8 } to { transform: scale(1.9); opacity: 0 } }
 
 @layer base {

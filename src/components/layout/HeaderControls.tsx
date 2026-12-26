@@ -33,7 +33,7 @@ export function NoticeBell() {
   const { i18n } = usePrefs(), { t } = i18n, { notices, readNotices } = useData()
   const unread = notices.filter((n) => !n.read).length
   return (
-    <Popover className="w-[min(340px,calc(100vw-24px))] max-lg:-right-13" trigger={({ open, toggle }) => <IconButton label={t('notice.title')} aria-expanded={open} badge={unread} onClick={() => { if (open) readNotices(); toggle() }}><Bell size={20} strokeWidth={1.6} /></IconButton>}>
+    <Popover className="w-[min(340px,calc(100vw-24px))] max-lg:-right-13 lg:-right-[70px]" trigger={({ open, toggle }) => <IconButton label={t('notice.title')} aria-expanded={open} badge={unread} onClick={() => { if (open) readNotices(); toggle() }}><Bell size={20} strokeWidth={1.6} /></IconButton>}>
       {() => (
         <div>
           <div className="mb-2 flex items-center justify-between"><h2 className="text-[18px]">{t('notice.title')}</h2><button type="button" disabled={!unread} onClick={readNotices} className="h-9 rounded-full px-3 text-[14px] text-muted hover:bg-raised disabled:opacity-50">{t('notice.markRead')}</button></div>
