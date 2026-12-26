@@ -1,12 +1,12 @@
 import clsx from 'clsx'
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
-type Tone = 'glass' | 'plain' | 'white' | 'amber' | 'ink' | 'ghost'
+type Tone = 'glass' | 'plain' | 'white' | 'accent' | 'ink' | 'ghost'
 const tones: Record<Tone, string> = {
   glass: 'glass glass-ring hover:brightness-115',
   plain: 'bg-control text-ink shadow-[inset_0_0_0_1px_var(--line)] hover:bg-raised',
   white: 'bg-surface text-ink hover:bg-raised',
-  amber: 'bg-amber text-amber-ink hover:brightness-105',
+  accent: 'bg-accent text-accent-ink hover:opacity-85',
   ink: 'bg-ink text-panel hover:opacity-90',
   ghost: 'text-ink hover:bg-raised',
 }

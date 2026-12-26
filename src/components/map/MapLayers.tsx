@@ -31,6 +31,7 @@ export const RoadLayer = memo(function RoadLayer({ night }: { night: boolean }) 
   )
 })
 
+/** Dangerous stretches are drawn like hazard tape. */
 const DANGER_SPAN = 42
 export function RouteLayer({ path, s, hazards, k, riding }: { path: Path; s: number; hazards: { hazard: Hazard; s: number }[]; k: number; riding: boolean }) {
   const px = 1 / k
@@ -38,13 +39,13 @@ export function RouteLayer({ path, s, hazards, k, riding }: { path: Path; s: num
   const behind = s > 0.5 ? toSvg(slicePath(path, 0, s)) : ''
   return (
     <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path d={ahead} stroke="#1c1815" strokeOpacity=".72" strokeWidth={Math.max(7, 10 * px)} />
+      <path d={ahead} stroke="#141414" strokeOpacity=".72" strokeWidth={Math.max(7, 10 * px)} />
       <path d={ahead} stroke="#fff" strokeWidth={3.2 * px} strokeDasharray={`${7 * px} ${6.5 * px}`} />
       {hazards.filter((h) => h.s + DANGER_SPAN > s).map(({ hazard, s: at }) => {
         const d = toSvg(slicePath(path, Math.max(s, at - DANGER_SPAN), Math.min(path.length, at + DANGER_SPAN)))
-        return <g key={hazard.id}><path d={d} stroke="#1c1815" strokeWidth={Math.max(7, 10 * px)} /><path d={d} stroke={hazard.severity === 'low' ? '#ffb238' : '#ff4a4f'} strokeWidth={3.8 * px} strokeDasharray={`${7 * px} ${6.5 * px}`} /></g>
+        return <g key={hazard.id}><path d={d} stroke="#141414" strokeWidth={Math.max(7, 10 * px)} /><path d={d} stroke="#fff" strokeWidth={7 * px} strokeLinecap="butt" /><path d={d} stroke="#141414" strokeWidth={7 * px} strokeLinecap="butt" strokeDasharray={`${5 * px} ${5 * px}`} /></g>
       })}
-      {behind && riding && <><path d={behind} stroke="#ffb238" strokeOpacity=".28" strokeWidth={14 * px} /><path d={behind} stroke="#ffb238" strokeWidth={5 * px} /></>}
+      {behind && riding && <><path d={behind} stroke="#141414" strokeOpacity=".72" strokeWidth={Math.max(7, 10 * px)} /><path d={behind} stroke="#fff" strokeWidth={5 * px} /></>}
       {behind && !riding && <path d={behind} stroke="#fff" strokeOpacity=".45" strokeWidth={3 * px} />}
     </g>
   )
@@ -54,8 +55,8 @@ export function TripLayer({ path, k }: { path: Path; k: number }) {
   const d = useMemo(() => toSvg(path.pts), [path]), px = 1 / k, a = path.pts[0], b = path.pts[path.pts.length - 1]
   return (
     <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path d={d} stroke="#1c1815" strokeOpacity=".7" strokeWidth={11 * px} /><path d={d} stroke="#ffb238" strokeWidth={5 * px} />
-      <circle cx={a.x} cy={a.y} r={8 * px} fill="#fff" stroke="#ffb238" strokeWidth={4 * px} /><circle cx={b.x} cy={b.y} r={9 * px} fill="#ffb238" stroke="#fff" strokeWidth={3 * px} />
+      <path d={d} stroke="#141414" strokeOpacity=".7" strokeWidth={11 * px} /><path d={d} stroke="#fff" strokeWidth={5 * px} />
+      <circle cx={a.x} cy={a.y} r={8 * px} fill="#141414" stroke="#fff" strokeWidth={4 * px} /><circle cx={b.x} cy={b.y} r={9 * px} fill="#fff" stroke="#141414" strokeWidth={3 * px} />
     </g>
   )
 }

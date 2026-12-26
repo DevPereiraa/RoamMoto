@@ -30,11 +30,11 @@ export function SidePanelBody({ compact }: { compact?: boolean }) {
         <div className="min-w-0">
           {!compact && <h2 className="truncate text-[27px] leading-tight">{moto.model}</h2>}
           <p className="text-[15px] text-muted">{t(`category.${moto.category}`)}, {moto.engine}</p>
-          <div className="mt-2 flex flex-wrap gap-1.5"><Pill tone="amber">{t('moto.code', { code: moto.code })}</Pill><MotoPill status={moto.status} /></div>
+          <div className="mt-2 flex flex-wrap gap-1.5"><Pill tone="accent">{t('moto.code', { code: moto.code })}</Pill><MotoPill status={moto.status} /></div>
         </div>
         <Popover className="w-64 p-2!" trigger={({ open, toggle }) => <IconButton label={t('moto.more')} aria-expanded={open} onClick={toggle}><Ellipsis size={20} /></IconButton>}>
           {(close) => <>
-            <button type="button" className={item} onClick={() => { data.toggleFavorite(moto.id); close() }}><Star size={18} className={fav ? 'fill-amber text-amber' : ''} />{t(fav ? 'action.unfavorite' : 'action.favorite')}</button>
+            <button type="button" className={item} onClick={() => { data.toggleFavorite(moto.id); close() }}><Star size={18} className={fav ? 'fill-accent text-accent' : ''} />{t(fav ? 'action.unfavorite' : 'action.favorite')}</button>
             <button type="button" disabled={!station} className={`${item} disabled:opacity-45`} onClick={() => { if (station) { ui.setView('map'); ui.selectStation(station.id); ui.focusOn(station); ui.setSheet('peek') } close() }}><MapPin size={18} />{t('moto.showStation')}</button>
             <button type="button" className={item} onClick={() => { ui.setView('fleet'); ui.setSheet('peek'); close() }}><Warehouse size={18} />{t('nav.fleet')}</button>
           </>}
@@ -45,7 +45,7 @@ export function SidePanelBody({ compact }: { compact?: boolean }) {
       <NotchedCard side="top" className="-mt-2" label={t('trip.last')} button={<IconButton tone="glass" label={t('trip.openLast')} onClick={() => ui.openTrip(last.id)}><ArrowUpRight size={21} strokeWidth={1.6} /></IconButton>}>
         <div className="px-6 pt-6 pb-5">
           <div className="flex items-center justify-between"><h3 className="text-[19px] text-muted">{t(own ? 'trip.lastOwn' : 'trip.last')}</h3><Pill>{i18n.day(last.startedAt)} · {i18n.time(last.startedAt)}</Pill></div>
-          <div className="mt-3 flex items-center" aria-hidden><i className="size-2.5 rounded-full border-2 border-amber" /><i className="h-px flex-1 bg-amber" /><span className="grid size-10 place-items-center rounded-full bg-amber text-amber-ink"><Motorbike size={20} strokeWidth={1.8} /></span><i className="h-px flex-1 bg-amber" /><i className="size-2.5 rounded-full border-2 border-amber" /></div>
+          <div className="mt-3 flex items-center" aria-hidden><i className="size-2.5 rounded-full border-2 border-accent" /><i className="h-px flex-1 bg-accent" /><span className="grid size-10 place-items-center rounded-full bg-accent text-accent-ink"><Motorbike size={20} strokeWidth={1.8} /></span><i className="h-px flex-1 bg-accent" /><i className="size-2.5 rounded-full border-2 border-accent" /></div>
           <div className="tnum mt-1.5 flex items-baseline justify-between gap-2 text-[16px]"><span className="min-w-0 flex-1 truncate">{stationById.get(last.fromId)!.name}</span><span className="text-[14px] text-muted">{i18n.distance(last.distanceM)} · {i18n.minutes(last.durationMin)}</span><span className="min-w-0 flex-1 truncate text-right">{stationById.get(last.toId)!.name}</span></div>
         </div>
       </NotchedCard>

@@ -3,51 +3,49 @@
 
 :root {
   color-scheme: light;
-  --backdrop: #a9a9a7;
-  --panel: #dbdcd7;
-  --view: #ebebe7;
+  --backdrop: #a6a6a6;
+  --panel: #dedede;
+  --view: #ededed;
   --surface: #ffffff;
-  --raised: #eeeeeb;
-  --control: #e6e7e3;
-  --ink: #161615;
-  --muted: #5c5d59;
+  --raised: #ececec;
+  --control: #e8e8e8;
+  --ink: #141414;
+  --muted: #595959;
   --line: #00000017;
-  --track: #cfd0ca;
-  --amber: #ffb238;
-  --amber-ink: #1d1405;
-  --amber-text: #8a5200;
-  --danger: #c4232b;
-  --danger-soft: #fbe3e2;
-  --ok: #23714a;
-  --ok-soft: #dcefe3;
-  --plate: #232323;
-  --plate-muted: #a9a9a6;
-  --plate-pill: #40403f;
+  --track: #c9c9c9;
+  --danger: #141414;
+  --danger-soft: #c4c4c4;
+  --ok: #141414;
+  --ok-soft: #e2e2e2;
+  --plate: #1f1f1f;
+  --plate-muted: #adadad;
+  --plate-pill: #3f3f3f;
   --shell-shadow: 0 40px 70px -24px #00000080;
+  --accent: #141414;
+  --accent-ink: #ffffff;
 }
 [data-theme=dark] {
   color-scheme: dark;
-  --backdrop: #0a0b0c;
-  --panel: #1b1c1e;
-  --view: #141517;
-  --surface: #26282b;
-  --raised: #34373b;
-  --control: #2b2d30;
-  --ink: #f3f2ee;
-  --muted: #a6a7a4;
+  --backdrop: #0a0a0a;
+  --panel: #1b1b1b;
+  --view: #131313;
+  --surface: #262626;
+  --raised: #363636;
+  --control: #2b2b2b;
+  --ink: #f4f4f4;
+  --muted: #a8a8a8;
   --line: #ffffff1c;
-  --track: #45484d;
-  --amber: #ffb84a;
-  --amber-ink: #1d1405;
-  --amber-text: #ffc566;
-  --danger: #ff7a74;
-  --danger-soft: #47211f;
-  --ok: #7fd3a2;
-  --ok-soft: #1f3a2b;
-  --plate: #101112;
-  --plate-muted: #a0a19e;
-  --plate-pill: #303235;
+  --track: #4a4a4a;
+  --danger: #f4f4f4;
+  --danger-soft: #545454;
+  --ok: #f4f4f4;
+  --ok-soft: #363636;
+  --plate: #101010;
+  --plate-muted: #a3a3a3;
+  --plate-pill: #333333;
   --shell-shadow: 0 0 0 1px #ffffff14, 0 40px 80px -20px #000;
+  --accent: #f4f4f4;
+  --accent-ink: #141414;
 }
 
 @theme inline {
@@ -62,9 +60,8 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-track: var(--track);
-  --color-amber: var(--amber);
-  --color-amber-ink: var(--amber-ink);
-  --color-amber-text: var(--amber-text);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-ok: var(--ok);
@@ -86,21 +83,23 @@
   body { margin: 0; background: var(--backdrop); color: var(--ink); font-family: var(--font-sans); font-weight: 500; font-size: 15px; -webkit-font-smoothing: antialiased; overflow: hidden }
   button, select, summary, [role=button] { cursor: pointer }
   button:disabled { cursor: not-allowed }
-  :focus-visible { outline: 2.5px solid var(--amber); outline-offset: 2px }
+  :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px }
   h1, h2, h3 { text-wrap: balance }
-  ::selection { background: var(--amber); color: var(--amber-ink) }
+  ::selection { background: var(--accent); color: var(--accent-ink) }
 }
 @utility glass {
-  background: #5b524bb0;
-  background: linear-gradient(140deg, #8d827ab8, #4c443eb8);
+  background: #4f4f4fb0;
+  background: linear-gradient(140deg, #5e5e5ed0, #2f2f2fdb);
   color: #fff;
-  backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) ;
 }
+/* Dark surfaces in both themes: the accent flips to white there. */
+.glass, .bg-plate { --accent: #ffffff; --accent-ink: #141414 }
 @utility glass-ring { box-shadow: inset 0 0 0 1px #ffffff40 }
 @utility thin-scroll { scrollbar-width: thin; scrollbar-color: var(--track) transparent }
 @utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none } }
 @utility tnum { font-variant-numeric: tabular-nums }
-[data-theme=dark] .glass { background: linear-gradient(140deg, #4b5058c4, #23262bc4) }
+[data-theme=dark] .glass { background: linear-gradient(140deg, #4e4e4ec4, #232323c4) }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important }

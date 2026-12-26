@@ -36,7 +36,7 @@ export function StationCard({ station, style, className }: { station: StationInf
         </div>
         <div className="mt-3 flex items-end justify-between gap-3">
           <dl className="flex gap-3">
-            <div><dt className="mb-1.5 text-[14px] text-muted">{t('station.motos')}</dt><dd><Pill tone={station.available ? 'amber' : 'neutral'}><Motorbike size={17} strokeWidth={1.8} />{station.available}</Pill></dd></div>
+            <div><dt className="mb-1.5 text-[14px] text-muted">{t('station.motos')}</dt><dd><Pill tone={station.available ? 'accent' : 'neutral'}><Motorbike size={17} strokeWidth={1.8} />{station.available}</Pill></dd></div>
             <div><dt className="mb-1.5 text-[14px] text-muted">{t('station.parking')}</dt><dd><Pill><CircleParking size={17} strokeWidth={1.8} />{station.spots}</Pill></dd></div>
           </dl>
           <div className="text-right">
@@ -54,9 +54,9 @@ export function StationCard({ station, style, className }: { station: StationInf
           </div>
         )}
         <div className="mt-3 flex items-center gap-1.5">
-          <Button size="sm" tone="amber" className="min-w-0 flex-1 px-2.5" disabled={isDest || here} icon={<Navigation size={16} />} onClick={() => nav.planTo(station) && toast('toast.routeSet', { station: station.name })}>{t(isDest ? 'station.routed' : 'station.routeHere')}</Button>
+          <Button size="sm" tone="accent" className="min-w-0 flex-1 px-2.5" disabled={isDest || here} icon={<Navigation size={16} />} onClick={() => nav.planTo(station) && toast('toast.routeSet', { station: station.name })}>{t(isDest ? 'station.routed' : 'station.routeHere')}</Button>
           <Button size="sm" className="min-w-0 flex-1 px-2.5" onClick={goNearest}>{t('station.nearest')}</Button>
-          <IconButton className="size-9!" aria-pressed={fav} label={t(fav ? 'action.unfavorite' : 'action.favorite')} onClick={() => data.toggleFavorite(station.id)}><Star size={16} className={fav ? 'fill-amber text-amber' : ''} /></IconButton>
+          <IconButton className="size-9!" aria-pressed={fav} label={t(fav ? 'action.unfavorite' : 'action.favorite')} onClick={() => data.toggleFavorite(station.id)}><Star size={16} className={fav ? 'fill-accent text-accent' : ''} /></IconButton>
         </div>
       </div>
     </NotchedCard>

@@ -34,7 +34,7 @@ export function TripsView() {
               <li key={q.id} className="flex animate-fade items-stretch overflow-hidden rounded-[28px] bg-surface">
                 <RouteThumb legs={q.legs} ratio={1.2} className="w-[104px] shrink-0 self-stretch bg-plate sm:w-[158px]" />
                 <button type="button" onClick={() => ui.openTrip(q.id)} className="tnum min-w-0 flex-1 py-4 pl-5 text-left">
-                  <span className="flex flex-wrap items-center gap-2 text-[14px] text-muted">{i18n.day(q.startedAt)}, {i18n.time(q.startedAt)}{q.fresh && <Pill tone="amber">{t('trip.new')}</Pill>}</span>
+                  <span className="flex flex-wrap items-center gap-2 text-[14px] text-muted">{i18n.day(q.startedAt)}, {i18n.time(q.startedAt)}{q.fresh && <Pill tone="accent">{t('trip.new')}</Pill>}</span>
                   <span className="mt-1 block text-[18px] leading-tight">{stationById.get(q.fromId)!.name} → {stationById.get(q.toId)!.name}</span>
                   <span className="mt-1 block truncate text-[14px] text-muted">{m.model} #{m.code}</span>
                   <span className="mt-2 flex flex-wrap gap-x-5 text-[15px]"><span>{i18n.distance(q.distanceM)}</span><span>{i18n.minutes(q.durationMin)}</span><span>{i18n.money(q.cost)}</span></span>

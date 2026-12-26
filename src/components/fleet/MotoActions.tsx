@@ -21,18 +21,18 @@ export function MotoActions({ moto }: { moto: Moto }) {
     }
     return (
       <div className="flex gap-2">
-        {nav.journey ? <Button size="lg" tone="amber" className="min-w-0 flex-1 px-3 max-sm:text-[15px]" icon={nav.playing ? <Pause size={18} /> : <Play size={18} />} onClick={() => { ui.setView('map'); ui.setSheet('peek'); nav.setPlaying(!nav.playing) }}>{t(nav.playing ? 'player.pause' : 'ride.resume')}</Button> : <Button size="lg" tone="amber" className="flex-1" onClick={() => ui.setView('stations')}>{t('ride.chooseDest')}</Button>}
+        {nav.journey ? <Button size="lg" tone="accent" className="min-w-0 flex-1 px-3 max-sm:text-[15px]" icon={nav.playing ? <Pause size={18} /> : <Play size={18} />} onClick={() => { ui.setView('map'); ui.setSheet('peek'); nav.setPlaying(!nav.playing) }}>{t(nav.playing ? 'player.pause' : 'ride.resume')}</Button> : <Button size="lg" tone="accent" className="flex-1" onClick={() => ui.setView('stations')}>{t('ride.chooseDest')}</Button>}
         <Button size="lg" tone="white" className="min-w-0 flex-1 px-3 max-sm:text-[15px]" icon={<SquareParking size={18} />} onClick={drop}>{t('ride.dropOff')}</Button>
       </div>
     )
   }
   if (mine) return (
     <div className="flex gap-2">
-      <Button size="lg" tone="amber" className="flex-1" onClick={() => ui.openBooking(moto.id)}>{t('ride.start')}</Button>
+      <Button size="lg" tone="accent" className="flex-1" onClick={() => ui.openBooking(moto.id)}>{t('ride.start')}</Button>
       <Button size="lg" tone="white" onClick={() => { data.cancelReservation(); toast('toast.cancelled', undefined, 'info') }}>{t('action.cancel')}</Button>
     </div>
   )
   const blocked = moto.status !== 'available' ? t(`moto.why.${moto.status}`) : data.rental ? t('moto.why.busy') : null
-  if (blocked) return <div className="flex items-center gap-3"><Button size="lg" tone="amber" disabled className="shrink-0">{t('ride.reserve')}</Button><p className="text-[14px] leading-snug text-muted">{blocked}</p></div>
-  return <Button size="lg" tone="amber" className="w-full" onClick={() => ui.openBooking(moto.id)}>{t('ride.reserveFor', { price: money(moto.ratePerMin) })}</Button>
+  if (blocked) return <div className="flex items-center gap-3"><Button size="lg" tone="accent" disabled className="shrink-0">{t('ride.reserve')}</Button><p className="text-[14px] leading-snug text-muted">{blocked}</p></div>
+  return <Button size="lg" tone="accent" className="w-full" onClick={() => ui.openBooking(moto.id)}>{t('ride.reserveFor', { price: money(moto.ratePerMin) })}</Button>
 }

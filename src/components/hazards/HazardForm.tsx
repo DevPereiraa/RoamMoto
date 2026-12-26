@@ -19,7 +19,7 @@ export function HazardForm({ at }: { at: RoadPos }) {
   const close = () => ui.setReport(null)
   const submit = () => { const h = data.reportHazard(kind, severity, at, note.trim()); ui.selectStation(null); ui.selectHazard(h.id); close(); toast('toast.hazardReported', { kind }) }
   return (
-    <Modal title={t('hazard.report')} onClose={close} footer={<><Button onClick={() => ui.setReport({ stage: 'pick' })}>{t('hazard.movePoint')}</Button><Button tone="amber" onClick={submit}>{t('hazard.publish')}</Button></>}>
+    <Modal title={t('hazard.report')} onClose={close} footer={<><Button onClick={() => ui.setReport({ stage: 'pick' })}>{t('hazard.movePoint')}</Button><Button tone="accent" onClick={submit}>{t('hazard.publish')}</Button></>}>
       <p className="mb-4 text-muted">{roadName(at.edge, t)}</p>
       <fieldset><legend className="mb-2 text-[14px] text-muted">{t('hazard.kind')}</legend>
         <div className="grid grid-cols-3 gap-2">{KINDS.map((k) => <button key={k} type="button" aria-pressed={k === kind} onClick={() => setKind(k)} className={clsx('flex flex-col items-center gap-1.5 rounded-[22px] px-1 py-3 text-center text-[14px] leading-tight transition', k === kind ? 'bg-ink text-panel' : 'bg-surface hover:bg-raised')}><HazardSign kind={k} size={36} />{t(`hazard.${k}`)}</button>)}</div>

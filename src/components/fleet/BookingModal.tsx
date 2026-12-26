@@ -43,8 +43,8 @@ export function BookingModal({ moto, station }: { moto: Moto; station: StationIn
   const row = 'flex items-baseline justify-between gap-4 border-t border-line py-2.5'
   return (
     <Modal title={t(reserved ? 'booking.startTitle' : 'booking.title')} onClose={close} footer={reserved
-      ? <><Button onClick={() => { data.cancelReservation(); toast('toast.cancelled', undefined, 'info'); close() }}>{t('booking.cancel')}</Button><Button tone="amber" busy={busy} onClick={start}>{t('ride.start')}</Button></>
-      : <><Button onClick={close}>{t('action.close')}</Button><Button tone="amber" busy={busy} onClick={reserve}>{t('booking.confirm')}</Button></>}>
+      ? <><Button onClick={() => { data.cancelReservation(); toast('toast.cancelled', undefined, 'info'); close() }}>{t('booking.cancel')}</Button><Button tone="accent" busy={busy} onClick={start}>{t('ride.start')}</Button></>
+      : <><Button onClick={close}>{t('action.close')}</Button><Button tone="accent" busy={busy} onClick={reserve}>{t('booking.confirm')}</Button></>}>
       <div className="flex items-center gap-4 overflow-hidden rounded-[28px] bg-surface pr-5 pl-3">
         <MotoPhoto model={moto.model} className="h-32 w-36 shrink-0 py-2" />
         <div><p className="text-[19px] leading-tight">{moto.model}</p><p className="tnum text-muted">{t('moto.code', { code: moto.code })} · {moto.engine}</p><p className="tnum mt-1 text-[14px]">{i18n.n(rangeKm(moto))} km · {i18n.money(moto.ratePerMin)}/min</p></div>
@@ -56,7 +56,7 @@ export function BookingModal({ moto, station }: { moto: Moto; station: StationIn
         <div className={row}><dt className="text-muted">{t('booking.estimate')}</dt><dd>{i18n.distance(meters)} · {i18n.minutes(minutes)}</dd></div>
         <div className={row}><dt className="text-muted">{t('booking.cost', { fee: i18n.money(UNLOCK_FEE) })}</dt><dd className="text-[20px]">{i18n.money(rideCost(moto, Math.round(minutes)))}</dd></div>
       </dl>
-      <label className="mt-2 flex cursor-pointer items-center gap-3 rounded-[20px] bg-surface px-4 py-3"><input type="checkbox" checked={helmet} onChange={(e) => setHelmet(e.target.checked)} className="size-5 accent-[#c47a00]" /><span>{t('booking.helmet', { count: moto.helmets })}</span></label>
+      <label className="mt-2 flex cursor-pointer items-center gap-3 rounded-[20px] bg-surface px-4 py-3"><input type="checkbox" checked={helmet} onChange={(e) => setHelmet(e.target.checked)} className="size-5 accent-(--accent)" /><span>{t('booking.helmet', { count: moto.helmets })}</span></label>
       {!helmet && <p className="mt-2 px-4 text-[14px] text-muted">{t('booking.ownHelmet')}</p>}
       {meters / 1000 > rangeKm(moto) && <p className="mt-2 px-4 text-[14px] text-danger">{t('booking.rangeWarn')}</p>}
     </Modal>

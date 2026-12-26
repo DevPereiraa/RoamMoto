@@ -38,7 +38,7 @@ export function HazardCard({ hazard, style, className }: { hazard: Hazard; style
           </div>
         )}
         <div className="flex gap-1.5">
-          {ahead != null && <Button size="sm" tone="amber" className="flex-1 px-3" icon={<Split size={16} />} onClick={() => nav.detour(hazard)}>{t('hazard.detour')}</Button>}
+          {ahead != null && <Button size="sm" tone="accent" className="flex-1 px-3" icon={<Split size={16} />} onClick={() => nav.detour(hazard)}>{t('hazard.detour')}</Button>}
           {(open || ahead == null) && <Button size="sm" tone="glass" className="flex-1 px-3" icon={<Check size={16} />} onClick={() => { data.toggleHazard(hazard.id); ui.selectHazard(null); toast('toast.hazardResolved', { kind: hazard.kind }) }}>{t('hazard.resolve')}</Button>}
         </div>
       </div>

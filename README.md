@@ -28,7 +28,7 @@ npm run dev
 - **Perigos:** lista por severidade e zona. Para relatar um novo, toque na estrada.
 - **Viagens:** histórico com trajeto no mapa, perfil de elevação e custo. Viagens simuladas entram aqui.
 - **Operação:** troque o modo no menu da conta para ver a disponibilidade por zona, revisar relatos, mover motos e carregar cenários (tempestade, hora do rush).
-- **Preferências:** interface em inglês, espanhol e português, com temas claro e escuro. O tema inicial segue o do sistema.
+- **Preferências:** interface em inglês, espanhol e português, com temas claro e escuro em paleta monocromática. Só o mapa e as fotos das motos têm cor. O tema inicial segue o do sistema.
 
 No computador, o painel da moto fica à esquerda do mapa e pode ser redimensionado. No celular, ele vira um painel recolhível acima da barra de navegação flutuante.
 

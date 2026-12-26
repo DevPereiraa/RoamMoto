@@ -27,7 +27,7 @@ export function SearchBox({ className }: { className?: string }) {
 
   return (
     <div ref={ref} className={clsx('relative min-w-0', className)}>
-      <label className="flex h-11 items-center gap-3 rounded-full bg-surface pr-2 pl-4 text-ink focus-within:outline-2 focus-within:outline-amber">
+      <label className="flex h-11 items-center gap-3 rounded-full bg-surface pr-2 pl-4 text-ink focus-within:outline-2 focus-within:outline-accent">
         <Search size={19} strokeWidth={1.8} className="shrink-0" />
         <input role="combobox" aria-expanded={open && !!q} aria-controls={id} aria-activedescendant={results[cursor] ? `${id}-${cursor}` : undefined} value={q} placeholder={t('search.placeholder')} aria-label={t('search.placeholder')}
           onFocus={() => setOpen(true)} onChange={(e) => { setQ(e.target.value); setCursor(0); setOpen(true) }}

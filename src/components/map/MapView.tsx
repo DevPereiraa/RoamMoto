@@ -123,7 +123,7 @@ export function MapView() {
       </div>
 
       {(picking || trip) && (
-        <div className="absolute top-[150px] left-1/2 z-20 flex max-w-[calc(100%-32px)] -translate-x-1/2 animate-rise items-center gap-2 rounded-full bg-[#1c1c1b] py-1.5 pr-1.5 pl-5 text-[15px] shadow-xl lg:top-[172px]">
+        <div className="absolute top-[150px] left-1/2 z-20 flex max-w-[calc(100%-32px)] -translate-x-1/2 animate-rise items-center gap-2 rounded-full bg-[#1c1c1c] py-1.5 pr-1.5 pl-5 text-[15px] shadow-xl lg:top-[172px]">
           <span className="truncate">{picking ? t('hazard.pickHint') : t('trip.viewing', { from: data.allStations.find((s) => s.id === trip!.fromId)!.name, to: data.allStations.find((s) => s.id === trip!.toId)!.name })}</span>
           <button type="button" aria-label={t('action.close')} onClick={() => (picking ? ui.setReport(null) : ui.previewTrip(null))} className="grid size-9 shrink-0 place-items-center rounded-full bg-white/15 hover:bg-white/25"><X size={16} /></button>
         </div>
@@ -134,7 +134,7 @@ export function MapView() {
 
       <div className="absolute right-4 bottom-[176px] z-10 flex flex-col gap-2 lg:right-8 lg:bottom-8">
         <IconButton tone="glass" tip="left" aria-pressed={headingUp} label={t(headingUp ? 'map.northUp' : 'map.headingUp')} onClick={() => { fly({ b: headingUp ? 0 : -heading }); setHeadingUp(!headingUp) }}>
-          <svg width="24" height="24" viewBox="-12 -12 24 24" style={{ transform: `rotate(${view.b}deg)` }}><path d="M0-10 4 0h-8Z" fill="#ff5a55" /><path d="M0 10 4 0h-8Z" fill="#fff" /></svg>
+          <svg width="24" height="24" viewBox="-12 -12 24 24" style={{ transform: `rotate(${view.b}deg)` }}><path d="M0-10 4 0h-8Z" fill="#fff" /><path d="M0 10 4 0h-8Z" fill="#fff" fillOpacity=".4" /></svg>
         </IconButton>
         {desktop && <><IconButton tone="glass" tip="left" label={t('map.zoomIn')} onClick={() => map.zoomBy(1.45)}><Plus size={21} strokeWidth={1.5} /></IconButton>
         <IconButton tone="glass" tip="left" label={t('map.zoomOut')} onClick={() => map.zoomBy(1 / 1.45)}><Minus size={21} strokeWidth={1.5} /></IconButton></>}

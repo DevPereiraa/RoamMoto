@@ -27,7 +27,7 @@ export function HazardsView() {
   const report = () => { ui.setView('map'); ui.setReport({ stage: 'pick' }) }
   const toggle = (h: Hazard) => { data.toggleHazard(h.id); toast(h.status === 'active' ? 'toast.hazardResolved' : 'toast.hazardReopened', { kind: h.kind }) }
   return (
-    <ViewFrame title={t('nav.hazards')} subtitle={t('hazard.summary', { count: data.hazards.filter((h) => h.status === 'active').length, route: route.size })} actions={<Button tone="amber" icon={<Plus size={18} />} onClick={report}>{t('hazard.report')}</Button>}
+    <ViewFrame title={t('nav.hazards')} subtitle={t('hazard.summary', { count: data.hazards.filter((h) => h.status === 'active').length, route: route.size })} actions={<Button tone="accent" icon={<Plus size={18} />} onClick={report}>{t('hazard.report')}</Button>}
       filters={<><div className="w-[430px] max-w-full overflow-x-auto"><Segmented label={t('hazard.scope')} value={scope} onChange={setScope} options={(['active', 'route', 'mine', 'resolved'] as const).map((v) => ({ value: v, label: t(`hazard.scope.${v}`) }))} /></div>
         <Select label={t('filter.zone')} value={zone} onChange={setZone} options={(['all', 'city', 'coast', 'ridge'] as const).map((z) => ({ value: z, label: t(`zone.${z}`) }))} /><SeverityChips /></>}>
       {loading ? <SkeletonList rows={5} height={120} /> : list.length === 0 ? <EmptyState title={t(scope === 'mine' ? 'hazard.emptyMine' : 'hazard.emptyTitle')} hint={t(scope === 'mine' ? 'hazard.emptyMineHint' : 'empty.hint')} action={<Button tone="ink" onClick={() => { if (scope === 'mine') report(); else { data.resetFilters(); setScope('active'); setZone('all') } }}>{t(scope === 'mine' ? 'hazard.report' : 'filter.clear')}</Button>} /> : (
@@ -36,7 +36,7 @@ export function HazardsView() {
             <li key={h.id} className={clsx('flex animate-fade flex-wrap items-center gap-x-5 gap-y-3 rounded-[28px] bg-surface py-4 pr-4 pl-5', h.status === 'resolved' && 'opacity-75')}>
               <HazardSign kind={h.kind} size={50} />
               <div className="min-w-[220px] flex-1">
-                <h2 className="flex flex-wrap items-center gap-2 text-[18px]">{t(`hazard.${h.kind}`)}{route.has(h.id) && <Pill tone="amber">{t('hazard.onRoute')}</Pill>}{h.review === 'pending' && <Pill>{t('hazard.pending')}</Pill>}</h2>
+                <h2 className="flex flex-wrap items-center gap-2 text-[18px]">{t(`hazard.${h.kind}`)}{route.has(h.id) && <Pill tone="accent">{t('hazard.onRoute')}</Pill>}{h.review === 'pending' && <Pill>{t('hazard.pending')}</Pill>}</h2>
                 <p className="mt-0.5 text-[15px] leading-snug">{i18n.text(h.note) || t('hazard.noNote')}</p>
                 <p className="mt-1.5 text-[14px] text-muted">{roadName(h.at.edge, t)} · {h.mine ? t('hazard.byYou') : h.reporter} · {i18n.ago(h.reportedAt)}</p>
               </div>

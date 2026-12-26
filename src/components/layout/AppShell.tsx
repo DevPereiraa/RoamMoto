@@ -117,11 +117,11 @@ function TabBar() {
   const ui = useUI(), { t } = usePrefs().i18n, items = useNavItems(), at = items.findIndex((q) => q.id === ui.view)
   return (
     <nav aria-label={t('nav.aria')} className="absolute inset-x-3 bottom-3 z-30 mx-auto flex h-16 max-w-[480px] rounded-full bg-surface/75 p-1.5 shadow-[0_14px_36px_-10px_#0009,inset_0_0_0_1px_var(--line),inset_0_1px_0_#ffffff40] backdrop-blur-2xl backdrop-saturate-150">
-      <i aria-hidden className="absolute inset-y-1.5 left-1.5 rounded-full bg-amber shadow-[0_6px_16px_-6px_var(--amber)] transition-transform duration-[420ms] ease-[cubic-bezier(.3,1.35,.5,1)]" style={{ width: `calc((100% - 12px) / ${items.length})`, transform: `translateX(${at * 100}%)` }} />
+      <i aria-hidden className="absolute inset-y-1.5 left-1.5 rounded-full bg-accent shadow-[0_6px_16px_-6px_var(--accent)] transition-transform duration-[420ms] ease-[cubic-bezier(.3,1.35,.5,1)]" style={{ width: `calc((100% - 12px) / ${items.length})`, transform: `translateX(${at * 100}%)` }} />
       {items.map(({ id, Icon }) => {
         const on = ui.view === id
         return (
-          <button key={id} type="button" aria-current={on ? 'page' : undefined} onClick={() => { ui.setView(id); ui.setSheet('peek') }} className={clsx('relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] leading-tight transition duration-300 active:scale-90', on ? 'font-bold text-amber-ink' : 'font-semibold text-ink/75')}>
+          <button key={id} type="button" aria-current={on ? 'page' : undefined} onClick={() => { ui.setView(id); ui.setSheet('peek') }} className={clsx('relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] leading-tight transition duration-300 active:scale-90', on ? 'font-bold text-accent-ink' : 'font-semibold text-ink/75')}>
             <Icon size={21} strokeWidth={on ? 2.1 : 1.7} /><span className="max-w-full truncate">{t(`nav.short.${id}`)}</span>
           </button>
         )
@@ -157,7 +157,7 @@ export function AppShell() {
       {trip && <TripDetails trip={trip} />}
       {booking && station && <BookingModal moto={booking} station={station} />}
       {ui.report?.stage === 'form' && <HazardForm at={ui.report.at} />}
-      {ui.confirmReset && <Modal title={t('reset.title')} onClose={() => ui.setConfirmReset(false)} footer={<><Button onClick={() => ui.setConfirmReset(false)}>{t('action.cancel')}</Button><Button tone="amber" onClick={reset}>{t('reset.confirm')}</Button></>}><p className="leading-relaxed">{t('reset.body')}</p></Modal>}
+      {ui.confirmReset && <Modal title={t('reset.title')} onClose={() => ui.setConfirmReset(false)} footer={<><Button onClick={() => ui.setConfirmReset(false)}>{t('action.cancel')}</Button><Button tone="accent" onClick={reset}>{t('reset.confirm')}</Button></>}><p className="leading-relaxed">{t('reset.body')}</p></Modal>}
       <Toasts />
     </>
   )

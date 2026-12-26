@@ -26,7 +26,7 @@ export function TripDetails({ trip }: { trip: Trip }) {
   return (
     <Modal variant="drawer" title={t('trip.title', { from: from.name, to: to.name })} onClose={() => ui.openTrip(null)} footer={<>
       <Button icon={<Repeat size={17} />} onClick={() => { if (nav.planTo(to)) toast('toast.routeSet', { station: to.name }); ui.openTrip(null); ui.previewTrip(null); ui.selectStation(to.id); ui.setView('map') }}>{t('trip.repeat')}</Button>
-      <Button tone="amber" icon={<MapIcon size={17} />} onClick={() => { show(trip); ui.openTrip(null) }}>{t('trip.showOnMap')}</Button></>}>
+      <Button tone="accent" icon={<MapIcon size={17} />} onClick={() => { show(trip); ui.openTrip(null) }}>{t('trip.showOnMap')}</Button></>}>
       <p className="text-muted first-letter:uppercase">{i18n.fullDay(trip.startedAt)}, {i18n.time(trip.startedAt)}</p>
       <RouteThumb legs={trip.legs} ratio={1.7} className="mt-4 aspect-[1.7] w-full rounded-[28px] bg-plate" />
       <dl className="tnum mt-5 grid grid-cols-2 gap-x-6 gap-y-4">{facts.map(([k, v]) => <div key={k}><dt className="text-[14px] text-muted">{k}</dt><dd className="text-[22px] leading-tight">{v}</dd></div>)}</dl>
