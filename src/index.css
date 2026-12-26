@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+  color-scheme: light;
+  --backdrop: #a9a9a7;
+  --panel: #dbdcd7;
+  --view: #ebebe7;
+  --surface: #ffffff;
+  --raised: #eeeeeb;
+  --control: #e6e7e3;
+  --ink: #161615;
+  --muted: #5c5d59;
+  --line: #00000017;
+  --track: #cfd0ca;
+  --amber: #ffb238;
+  --amber-ink: #1d1405;
+  --amber-text: #8a5200;
+  --danger: #c4232b;
+  --danger-soft: #fbe3e2;
+  --ok: #23714a;
+  --ok-soft: #dcefe3;
+  --plate: #232323;
+  --plate-muted: #a9a9a6;
+  --plate-pill: #40403f;
+  --shell-shadow: 0 40px 70px -24px #00000080;
+}
+[data-theme=dark] {
+  color-scheme: dark;
+  --backdrop: #0a0b0c;
+  --panel: #1b1c1e;
+  --view: #141517;
+  --surface: #26282b;
+  --raised: #34373b;
+  --control: #2b2d30;
+  --ink: #f3f2ee;
+  --muted: #a6a7a4;
+  --line: #ffffff1c;
+  --track: #45484d;
+  --amber: #ffb84a;
+  --amber-ink: #1d1405;
+  --amber-text: #ffc566;
+  --danger: #ff7a74;
+  --danger-soft: #47211f;
+  --ok: #7fd3a2;
+  --ok-soft: #1f3a2b;
+  --plate: #101112;
+  --plate-muted: #a0a19e;
+  --plate-pill: #303235;
+  --shell-shadow: 0 0 0 1px #ffffff14, 0 40px 80px -20px #000;
+}
+
+@theme inline {
+  --font-sans: "Urbanist Variable", "Urbanist", "Century Gothic", system-ui, sans-serif;
+  --color-backdrop: var(--backdrop);
+  --color-panel: var(--panel);
+  --color-view: var(--view);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-control: var(--control);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-track: var(--track);
+  --color-amber: var(--amber);
+  --color-amber-ink: var(--amber-ink);
+  --color-amber-text: var(--amber-text);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-plate: var(--plate);
+  --color-plate-muted: var(--plate-muted);
+  --color-plate-pill: var(--plate-pill);
+  --animate-rise: rise .32s cubic-bezier(.2,.8,.2,1) both;
+  --animate-fade: fade .2s ease-out both;
+  --animate-slide: slide .34s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(10px) scale(.985) } }
+@keyframes fade { from { opacity: 0 } }
+@keyframes slide { from { transform: translateX(40px); opacity: 0 } }
+@keyframes ping-ring { from { transform: scale(.7); opacity: .8 } to { transform: scale(1.9); opacity: 0 } }
+
+@layer base {
+  html, body, #root { height: 100% }
+  body { margin: 0; background: var(--backdrop); color: var(--ink); font-family: var(--font-sans); font-weight: 500; font-size: 15px; -webkit-font-smoothing: antialiased; overflow: hidden }
+  button, select, summary, [role=button] { cursor: pointer }
+  button:disabled { cursor: not-allowed }
+  :focus-visible { outline: 2.5px solid var(--amber); outline-offset: 2px }
+  h1, h2, h3 { text-wrap: balance }
+  ::selection { background: var(--amber); color: var(--amber-ink) }
+}
+@utility glass {
+  background: #5b524bb0;
+  background: linear-gradient(140deg, #8d827ab8, #4c443eb8);
+  color: #fff;
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+@utility glass-ring { box-shadow: inset 0 0 0 1px #ffffff40 }
+@utility thin-scroll { scrollbar-width: thin; scrollbar-color: var(--track) transparent }
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none } }
+@utility tnum { font-variant-numeric: tabular-nums }
+[data-theme=dark] .glass { background: linear-gradient(140deg, #4b5058c4, #23262bc4) }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important }
+}
