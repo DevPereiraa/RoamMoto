@@ -4,7 +4,7 @@
 
 Aluguel, compartilhamento e planejamento de rotas para motos e scooters. É uma SPA só de frontend: os dados são fictícios e tudo o que você muda fica salvo no navegador.
 
-![Mapa do RoamMoto](docs/map.jpg)
+![Tela principal do RoamMoto no computador](docs/screens/web/map.webp)
 
 ## Rodar
 
@@ -28,8 +28,61 @@ npm run dev
 - **Perigos:** lista por severidade e zona. Para relatar um novo, toque na estrada.
 - **Viagens:** histórico com trajeto no mapa, perfil de elevação e custo. Viagens simuladas entram aqui.
 - **Operação:** troque o modo no menu da conta para ver a disponibilidade por zona, revisar relatos, mover motos e carregar cenários (tempestade, hora do rush).
+- **Preferências:** interface em inglês, espanhol e português, com temas claro e escuro. O tema inicial segue o do sistema.
 
-Interface em inglês, espanhol e português, com temas claro e escuro.
+No computador, o painel da moto fica à esquerda do mapa e pode ser redimensionado. No celular, ele vira um painel recolhível acima da barra de navegação flutuante.
+
+## Telas
+
+A interface das capturas está em inglês, o idioma padrão. Clique em uma imagem para abrir no tamanho original.
+
+### Web
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top"><a href="docs/screens/web/stations.webp"><img src="docs/screens/web/stations.webp" alt="Estações, com comparação lado a lado, no computador"></a><br><sub>Estações, com comparação lado a lado</sub></td>
+    <td width="50%" align="center" valign="top"><a href="docs/screens/web/fleet.webp"><img src="docs/screens/web/fleet.webp" alt="Garagem da frota, no computador"></a><br><sub>Garagem da frota</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top"><a href="docs/screens/web/hazards.webp"><img src="docs/screens/web/hazards.webp" alt="Perigos na rota, no computador"></a><br><sub>Perigos na rota</sub></td>
+    <td width="50%" align="center" valign="top"><a href="docs/screens/web/trips.webp"><img src="docs/screens/web/trips.webp" alt="Histórico de viagens, no computador"></a><br><sub>Histórico de viagens</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top"><a href="docs/screens/web/trip-details.webp"><img src="docs/screens/web/trip-details.webp" alt="Detalhes da viagem, no computador"></a><br><sub>Detalhes da viagem</sub></td>
+    <td width="50%" align="center" valign="top"><a href="docs/screens/web/booking.webp"><img src="docs/screens/web/booking.webp" alt="Reserva de moto, no computador"></a><br><sub>Reserva de moto</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top"><a href="docs/screens/web/report-hazard.webp"><img src="docs/screens/web/report-hazard.webp" alt="Relato de perigo, no computador"></a><br><sub>Relato de perigo</sub></td>
+    <td width="50%" align="center" valign="top"><a href="docs/screens/web/ops.webp"><img src="docs/screens/web/ops.webp" alt="Operação de frota e rotas, no computador"></a><br><sub>Operação de frota e rotas</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top"><a href="docs/screens/web/map-dark.webp"><img src="docs/screens/web/map-dark.webp" alt="Mapa no tema escuro, no computador"></a><br><sub>Mapa no tema escuro</sub></td>
+    <td width="50%" align="center" valign="top"><a href="docs/screens/web/fleet-dark.webp"><img src="docs/screens/web/fleet-dark.webp" alt="Garagem no tema escuro, no computador"></a><br><sub>Garagem no tema escuro</sub></td>
+  </tr>
+</table>
+
+### Mobile
+
+<table>
+  <tr>
+    <td width="25%" align="center" valign="top"><a href="docs/screens/mobile/map.webp"><img src="docs/screens/mobile/map.webp" alt="Mapa, no celular"></a><br><sub>Mapa</sub></td>
+    <td width="25%" align="center" valign="top"><a href="docs/screens/mobile/station.webp"><img src="docs/screens/mobile/station.webp" alt="Estação, no celular"></a><br><sub>Estação</sub></td>
+    <td width="25%" align="center" valign="top"><a href="docs/screens/mobile/moto.webp"><img src="docs/screens/mobile/moto.webp" alt="Painel da moto, no celular"></a><br><sub>Painel da moto</sub></td>
+    <td width="25%" align="center" valign="top"><a href="docs/screens/mobile/stations.webp"><img src="docs/screens/mobile/stations.webp" alt="Estações, no celular"></a><br><sub>Estações</sub></td>
+  </tr>
+  <tr>
+    <td width="25%" align="center" valign="top"><a href="docs/screens/mobile/fleet.webp"><img src="docs/screens/mobile/fleet.webp" alt="Garagem, no celular"></a><br><sub>Garagem</sub></td>
+    <td width="25%" align="center" valign="top"><a href="docs/screens/mobile/booking.webp"><img src="docs/screens/mobile/booking.webp" alt="Reserva, no celular"></a><br><sub>Reserva</sub></td>
+    <td width="25%" align="center" valign="top"><a href="docs/screens/mobile/hazards.webp"><img src="docs/screens/mobile/hazards.webp" alt="Perigos, no celular"></a><br><sub>Perigos</sub></td>
+    <td width="25%" align="center" valign="top"><a href="docs/screens/mobile/report-hazard.webp"><img src="docs/screens/mobile/report-hazard.webp" alt="Relato de perigo, no celular"></a><br><sub>Relato de perigo</sub></td>
+  </tr>
+  <tr>
+    <td width="25%" align="center" valign="top"><a href="docs/screens/mobile/trips.webp"><img src="docs/screens/mobile/trips.webp" alt="Viagens, no celular"></a><br><sub>Viagens</sub></td>
+    <td width="25%" align="center" valign="top"><a href="docs/screens/mobile/trip-details.webp"><img src="docs/screens/mobile/trip-details.webp" alt="Detalhes da viagem, no celular"></a><br><sub>Detalhes da viagem</sub></td>
+    <td width="25%" align="center" valign="top"><a href="docs/screens/mobile/ops.webp"><img src="docs/screens/mobile/ops.webp" alt="Operação, no celular"></a><br><sub>Operação</sub></td>
+    <td width="25%" align="center" valign="top"><a href="docs/screens/mobile/map-dark.webp"><img src="docs/screens/mobile/map-dark.webp" alt="Mapa no tema escuro, no celular"></a><br><sub>Mapa no tema escuro</sub></td>
+  </tr>
+</table>
 
 ## Como o mapa funciona
 
